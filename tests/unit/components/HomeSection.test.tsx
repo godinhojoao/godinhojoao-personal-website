@@ -75,6 +75,7 @@ describe("SocialContacts", () => {
       const img = screen.getByAltText(alt);
       expect(img.closest("a")).toHaveAttribute("href", href);
       expect(img.closest("a")).toHaveAttribute("target", "_blank");
+      expect(img.closest("a")).toHaveAttribute("rel", "noopener noreferrer");
       expect(decodeURIComponent(img.getAttribute("src")!)).toContain(`/icons/${icon}-${variant}-icon.svg`);
     }
   });
