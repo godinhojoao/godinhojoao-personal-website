@@ -10,13 +10,13 @@ const jsonResponse = (body: unknown, status = 200) =>
   ({ ok: status >= 200 && status < 300, status, json: () => Promise.resolve(body) }) as Response;
 
 describe("fetchStaticData.blogPosts", () => {
-  it("fetches the dev.to articles of godinhojoao (with a timeout) and returns them", async () => {
+  it("fetches the dev.to articles of godinhojoao (5s timeout, cached 30s) and returns them", async () => {
     const posts = [{ title: "Post", url: "https://dev.to/x", cover_image: "", tags: "a", description: "d" }];
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(posts));
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(fetchStaticData.blogPosts()).resolves.toEqual(posts);
-    expect(fetchMock).toHaveBeenCalledWith(DEV_TO_URL, { signal: expect.any(AbortSignal) });
+    expect(fetchMock).toHaveBeenCalledWith(DEV_TO_URL, { signal: expect.any(AbortSignal), next: { revalidate: 30 } });
   });
 
   it("returns [] and logs when the request fails", async () => {

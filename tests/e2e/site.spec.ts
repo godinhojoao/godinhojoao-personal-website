@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import en from "../../translations/en.json";
 import pt from "../../translations/pt.json";
+import { fillYears } from "../../src/lib/site";
 
 const SECTIONS = ["home", "about", "experiences", "contacts", "blog"] as const;
 const locales = [
@@ -11,11 +12,9 @@ const locales = [
 /**
  * Opens a page and waits until it is fully rendered.
  *
- * BlogSection is loaded with `next/dynamic`, so React streams it inside a Suspense boundary: the
- * HTML first shows a "Loading..." fallback and the real section arrives hidden, to be swapped in by
- * React. React 19 throttles those reveals, so under load the swap can land *after* the `load` event.
- * Until then the page is shorter (scrolling to the lower sections gets clamped) and the blog button
- * has no size. Waiting for the visible #blog section gives every test the final layout.
+ * BlogSection used to be loaded with `next/dynamic`, which streamed it behind a "Loading..." fallback
+ * that React could swap in *after* the `load` event. It's a plain import now, but waiting for the
+ * visible #blog section (and no fallback) keeps every test on the final layout if that ever changes.
  */
 async function open(page: Page, path: string) {
   await page.goto(path);
@@ -68,12 +67,18 @@ for (const { locale, messages, htmlLang } of locales) {
       await open(page, `/${locale}`);
       await expect(page.locator("html")).toHaveAttribute("lang", htmlLang);
       await expect(page).toHaveTitle(messages.Metadata.title);
-      await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", messages.Metadata.description);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", fillYears(messages.Metadata.description));
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", messages.Metadata.title);
-      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Joao Godinho");
+      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "João Godinho");
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://godinhojoao.com/${locale}`);
 
       const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-      expect(jsonLd).toMatchObject({ "@type": "Person", name: "Joao Godinho Jardim", url: "https://godinhojoao.com/" });
+      expect(jsonLd["@graph"]).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ "@type": "Person", name: "João Godinho", url: "https://godinhojoao.com/" }),
+          expect.objectContaining({ "@type": "ProfilePage", url: `https://godinhojoao.com/${locale}` }),
+        ]),
+      );
     });
 
     test("renders every section with translated content and no console errors", async ({ page }) => {
@@ -81,7 +86,7 @@ for (const { locale, messages, htmlLang } of locales) {
       await open(page, `/${locale}`);
 
       for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toBeAttached();
-      await expect(page.locator("#home h2")).toContainText(`João Godinho, ${messages.Main.Home.softwareDeveloper}.`);
+      await expect(page.locator("#home h1")).toContainText(`João Godinho, ${messages.Main.Home.softwareDeveloper}.`);
       await expect(page.locator("#home p").first()).not.toContainText("{YEARS_");
       await expect(page.locator("#about h2")).toHaveText(messages.Main.About.welcome);
       await expect(page.locator("#experiences h3")).toHaveText(messages.Main.Experiences.timelineData.map((i) => i.title));

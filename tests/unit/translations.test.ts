@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import en from "../../translations/en.json";
 import pt from "../../translations/pt.json";
+import { fillYears } from "@/lib/site";
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
@@ -73,8 +74,28 @@ describe("translations", () => {
     }
   });
 
-  it("metadataBaseUrl points to the matching locale", () => {
-    expect(en.Metadata.metadataBaseUrl).toBe("https://godinhojoao.com/en");
-    expect(pt.Metadata.metadataBaseUrl).toBe("https://godinhojoao.com/pt");
+  // Search results cut titles at ~60-65 characters and descriptions at ~155-160.
+  it.each([
+    ["en", en],
+    ["pt", pt],
+  ])("%s title and description fit in search results and name João", (_locale, messages) => {
+    const description = fillYears(messages.Metadata.description);
+    expect(messages.Metadata.title.length).toBeLessThanOrEqual(66);
+    expect(messages.Metadata.title).toMatch(/^João Godinho \| /);
+    expect(description.length).toBeGreaterThanOrEqual(110);
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(description).not.toContain("{");
+    expect(messages.Metadata.title).toContain(messages.Metadata.jobTitle);
+  });
+
+  it.each([
+    ["en", en],
+    ["pt", pt],
+  ])("%s lists 4 services, each with a title and a description", (_locale, messages) => {
+    expect(messages.Main.About.services).toHaveLength(4);
+    for (const service of messages.Main.About.services) {
+      expect(service.title.length).toBeGreaterThan(3);
+      expect(service.description.length).toBeGreaterThan(40);
+    }
   });
 });

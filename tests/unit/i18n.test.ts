@@ -41,7 +41,7 @@ describe("src/i18n.ts request config", () => {
 describe("src/proxy.ts (next-intl middleware)", () => {
   it("supports en + pt with en as default and only matches localized paths", async () => {
     const proxy = await import("@/proxy");
-    expect(createMiddleware).toHaveBeenCalledWith({ locales: ["en", "pt"], defaultLocale: "en" });
+    expect(createMiddleware).toHaveBeenCalledWith({ locales: ["en", "pt"], defaultLocale: "en", alternateLinks: false });
     expect(proxy.config).toEqual({ matcher: ["/", "/(pt|en)/:path*"] });
   });
 });

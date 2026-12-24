@@ -1,48 +1,26 @@
-import dynamic from "next/dynamic";
 import { getLocale } from "next-intl/server";
 import { getCurrentTranslations } from "./utils/getCurrentTranslations";
 import { HomeSection } from "./components/PageSections/HomeSection/HomeSection";
 import { AboutSection } from "./components/PageSections/AboutSection/AboutSection";
 import { ExperiencesSection } from "./components/PageSections/ExperiencesSection/ExperiencesSection";
 import { ContactSection } from "./components/PageSections/ContactSection/ContactSection";
+import BlogSection from "./components/PageSections/BlogSection/BlogSection";
 import { fetchStaticData } from "./fetchStaticData";
-
-const DynamicBlogSection = dynamic(
-  () => import("./components/PageSections/BlogSection/BlogSection"),
-  {
-    loading: () => <p>Loading...</p>,
-  }
-);
+import { DEFAULT_LOCALE, isLocale } from "@/lib/site";
+import { buildStructuredData, serializeJsonLd } from "@/lib/structuredData";
 
 export default async function Page() {
-  const locale = await getLocale();
+  const requested = await getLocale();
+  const locale = isLocale(requested) ? requested : DEFAULT_LOCALE;
   const translations = await getCurrentTranslations(locale);
   const blogPosts = await fetchStaticData.blogPosts();
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Joao Godinho Jardim",
-    // logo: "https://godinhojoao.com/godinhojoao-logo.jpeg",
-    url: "https://godinhojoao.com/",
-    sameAs: [
-      "https://www.linkedin.com/in/joaogodinhoo/",
-      "https://github.com/godinhojoao",
-      "https://dev.to/godinhojoao",
-    ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "personal",
-      email: "godinhojoao2003@gmail.com",
-    },
-  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        // Escape "<" so data can never close the <script> tag (recommended by the Next.js JSON-LD docs).
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        // serializeJsonLd escapes "<" so data can never close the <script> tag (Next.js JSON-LD docs).
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildStructuredData(locale, translations)) }}
       />
 
       <HomeSection translations={translations.Main.Home} />
@@ -53,10 +31,8 @@ export default async function Page() {
 
       <ContactSection translations={translations.Main.Contacts} />
 
-      <DynamicBlogSection
-        blogPosts={blogPosts}
-        translations={translations.Main.Blog}
-      />
+      {/* Imported directly (not next/dynamic) so the posts are in the HTML in place, not streamed hidden behind "Loading..." */}
+      <BlogSection blogPosts={blogPosts} translations={translations.Main.Blog} />
     </>
   );
 }

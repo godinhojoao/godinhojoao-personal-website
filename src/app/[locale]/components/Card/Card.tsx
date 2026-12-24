@@ -16,7 +16,7 @@ export function Card({ blogPost, translations }: CardProps) {
         <Image
           className="lg:h-48 md:h-36 w-full object-cover object-center scale-110 transition-all duration-400 hover:scale-100"
           src={blogPost.cover_image}
-          alt={`Blog post title: ${blogPost.title}`}
+          alt={blogPost.title}
           width={1000}
           height={420}
           loading="lazy"
@@ -39,6 +39,8 @@ export function Card({ blogPost, translations }: CardProps) {
               className="cursor-pointer text-white text-sm font-semibold bg-[#004fff] hover:bg-[#033091] hover:shadow-cla-blue hover:scale-105 transition-all duration-300 drop-shadow-md shadow-cla-blue px-4 py-1 rounded-lg"
             >
               {translations.readMore}
+              {/* Screen readers and crawlers get a descriptive link ("Read more: <title>"), not a bare "Read more". */}
+              <span className="sr-only">: {blogPost.title}</span>
             </Link>
           </div>
         </div>

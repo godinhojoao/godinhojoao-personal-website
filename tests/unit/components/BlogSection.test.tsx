@@ -46,7 +46,7 @@ describe("BlogSection", () => {
   it("uses the translated labels", () => {
     render(<BlogSection blogPosts={makePosts(3)} translations={pt.Main.Blog} />);
     expect(screen.getByRole("button", { name: "Ver mais" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Ler mais" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: /^Ler mais/ })).toHaveLength(2);
   });
 });
 
@@ -59,9 +59,11 @@ describe("Card", () => {
     expect(card.getByRole("heading", { name: "Post 1" })).toBeInTheDocument();
     expect(card.getByText("Description 1")).toBeInTheDocument();
     expect(card.getByText("tag1")).toBeInTheDocument();
-    expect(card.getByRole("img")).toHaveAttribute("alt", "Blog post title: Post 1");
+    expect(card.getByRole("img")).toHaveAttribute("alt", "Post 1");
 
-    const link = card.getByRole("link", { name: "Read more" });
+    // Visible text stays "Read more"; the accessible name includes the title (descriptive link text for SEO/a11y).
+    const link = card.getByRole("link", { name: "Read more: Post 1" });
+    expect(link.querySelector(".sr-only")).toHaveTextContent(": Post 1");
     expect(link).toHaveAttribute("href", post.url);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");

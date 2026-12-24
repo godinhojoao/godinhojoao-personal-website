@@ -16,7 +16,9 @@ describe.each([
     expect(container.querySelector("section#about")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: messages.Main.About.welcome })).toBeInTheDocument();
     expect(screen.getByText(messages.Main.About.aboutMe)).toBeInTheDocument();
-    expect(screen.getByAltText("Joao Godinho")).toBeInTheDocument();
+    const photo = screen.getByAltText(messages.Main.About.photoAltText);
+    expect(photo).toHaveAttribute("width", "800");
+    expect(photo).toHaveAttribute("sizes", "(min-width: 1024px) 33vw, 50vw");
 
     const educationList = screen.getByRole("heading", { name: messages.Main.About.education }).nextElementSibling as HTMLElement;
     const educationLinks = within(educationList).getAllByRole("link");
@@ -26,9 +28,24 @@ describe.each([
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     }
     expect(within(educationList).getByText(new RegExp(messages.Main.About.inProgress))).toBeInTheDocument();
+    expect(within(educationList).getAllByRole("link", { name: messages.Main.About.viewCertificate })).toHaveLength(3);
 
     const skills = ["NestJS", "Node.js", "MongoDB", "PostgreSQL", "TypeScript", "GraphQL", "AWS", "React", "Angular", "Next.js", "Jest"];
     expect(skills.map((alt) => screen.getByAltText(alt).closest("a")?.getAttribute("target"))).toEqual(skills.map(() => "_blank"));
+  });
+
+  it("AboutSection lists the services with a call to action by email", () => {
+    render(<AboutSection translations={messages.Main.About} />);
+    const heading = screen.getByRole("heading", { level: 3, name: messages.Main.About.servicesTitle });
+    expect(heading).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent)).toEqual(
+      messages.Main.About.services.map((s) => s.title),
+    );
+    for (const service of messages.Main.About.services) expect(screen.getByText(service.description)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: messages.Main.About.servicesCta })).toHaveAttribute(
+      "href",
+      "mailto:godinhojoao2003@gmail.com",
+    );
   });
 
   it("ExperiencesSection renders #experiences with every timeline item in order", () => {
@@ -45,6 +62,10 @@ describe.each([
     expect(container.querySelector("section#contacts")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: messages.Main.Contacts.infos })).toBeInTheDocument();
     expect(screen.getByText(messages.Main.Contacts.contactMe)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "godinhojoao2003@gmail.com" })).toHaveAttribute(
+      "href",
+      "mailto:godinhojoao2003@gmail.com",
+    );
     expect(decodeURIComponent(screen.getByAltText("GitHub").getAttribute("src")!)).toContain("github-dark-icon.svg");
   });
 });

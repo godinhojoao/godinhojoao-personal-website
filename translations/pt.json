@@ -1,8 +1,12 @@
 {
   "Metadata": {
-    "title": "Joao Godinho - Desenvolvedor",
-    "description": "Sou um Engenheiro de Software Fullstack criando soluções de ponta a ponta com experiência em backend, frontend e automações.",
-    "metadataBaseUrl": "https://godinhojoao.com/pt"
+    "title": "João Godinho | Desenvolvedor de Software · Node.js, React, AWS",
+    "description": "Desenvolvedor de software full stack com {YEARS_DEVELOPING_PROFESSIONALLY}+ anos de experiência em Node.js, TypeScript, React e AWS. Aplicações web, APIs e automações. Aberto a freelas.",
+    "keywords": "João Godinho, Joao Godinho, godinhojoao, desenvolvedor de software, desenvolvedor full stack, engenheiro de software, desenvolvedor freelancer, contratar desenvolvedor, desenvolvedor Node.js, desenvolvedor TypeScript, desenvolvedor React, desenvolvedor Next.js, desenvolvedor backend, desenvolvedor web, AWS, Azure, desenvolvedor Bagé, desenvolvedor remoto",
+    "jobTitle": "Desenvolvedor de Software",
+    "ogImageAlt": "João Godinho, Desenvolvedor de Software: aplicações web, APIs, nuvem e automação com Node.js, TypeScript, React e AWS",
+    "ogImageTagline": "Aplicações web · APIs · Nuvem · Automação",
+    "ogImageCta": "Disponível para freelas e trabalho remoto"
   },
   "Header": {
     "home": "Home",
@@ -20,7 +24,8 @@
       "hello": "Olá! Eu sou o ",
       "softwareDeveloper": "Desenvolvedor de Software",
       "yearsDeveloping": "Desenvolvedor Web apaixonado por resolver problemas com código há mais de {YEARS_DEVELOPING} anos, sendo {YEARS_DEVELOPING_PROFESSIONALLY} deles profissionalmente. Atuo em todo o espectro do desenvolvimento, do frontend ao backend, além de automatizar relatórios e tarefas repetitivas com scripts. Minha missão é solucionar problemas por meio do software.",
-      "flagImageAltText": "Bandeira do Brasil"
+      "flagImageAltText": "Bandeira do Brasil",
+      "cta": "Vamos trabalhar juntos"
     },
     "About": {
       "welcome": "Olá! Bem vindo ao meu site.",
@@ -31,7 +36,30 @@
       "xiiAcademicJourney": "Certificado de Submissão - XII Jornada Acadêmica: Hotspots de Atropelamento Animal na BR-116",
       "informaticsTechnician": "Técnico em Informática Integrado ao Ensino Médio",
       "inProgress": "Em andamento",
-      "completed": "Concluído"
+      "completed": "Concluído",
+      "photoAltText": "Foto de João Godinho, Desenvolvedor de Software",
+      "viewCertificate": "Ver certificado",
+      "servicesTitle": "Como posso ajudar você",
+      "servicesIntro": "Disponível para projetos freelance e oportunidades remotas. Veja o que posso construir para o seu negócio:",
+      "services": [
+        {
+          "title": "Aplicações web full stack",
+          "description": "Aplicações web completas, do banco de dados e API até uma interface rápida e responsiva, com Node.js, TypeScript, React, Next.js e Angular."
+        },
+        {
+          "title": "Backend e APIs",
+          "description": "APIs REST e GraphQL confiáveis com Node.js e NestJS, usando PostgreSQL, MySQL, MongoDB e Redis, e cobertas por testes automatizados."
+        },
+        {
+          "title": "Nuvem, DevOps e redução de custos",
+          "description": "Infraestrutura na AWS e na Azure, pipelines de CI/CD e migrações de banco de dados, com foco em reduzir custos de nuvem e aumentar a confiabilidade."
+        },
+        {
+          "title": "Automações e relatórios",
+          "description": "Scripts, rotinas agendadas e relatórios em Excel/PDF que eliminam trabalho repetitivo e transformam seus dados em decisões."
+        }
+      ],
+      "servicesCta": "Me conte sobre o seu projeto"
     },
     "Experiences": {
       "title": "Experiências",

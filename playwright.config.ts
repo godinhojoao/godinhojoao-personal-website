@@ -24,8 +24,8 @@ export default defineConfig({
     {
       name: "mobile",
       use: { ...devices["Pixel 7"], channel: channel || undefined },
-      // HTTP-level checks don't depend on the viewport; run them once.
-      testIgnore: /routing\.spec\.ts/,
+      // HTTP-level and crawler checks don't depend on the viewport; run them once.
+      testIgnore: /(routing|seo)\.spec\.ts/,
     },
   ],
   webServer: {

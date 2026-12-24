@@ -1,40 +1,70 @@
-import Link from "next/link";
+import type { Metadata, Viewport } from "next";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import { Inter } from "next/font/google";
 import { Header } from "./components/Header/Header";
 import { Footer } from "./components/Footer/Footer";
 import { getCurrentTranslations } from "./utils/getCurrentTranslations";
+import {
+  DEFAULT_LOCALE,
+  HTML_LANG,
+  LANGUAGE_ALTERNATES,
+  LOCALES,
+  OG_LOCALE,
+  PERSON,
+  SITE_NAME,
+  SITE_URL,
+  THEME_COLOR,
+  fillYears,
+  isLocale,
+  localeUrl,
+} from "@/lib/site";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
+  colorScheme: "light",
+};
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Metadata" });
+// Reads the JSON directly (not next-intl's `t()`): the description has a `{YEARS_…}` placeholder that
+// next-intl would parse as an ICU argument.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: requested } = await params;
+  const locale = isLocale(requested) ? requested : DEFAULT_LOCALE;
+  const { Metadata: t } = await getCurrentTranslations(locale);
+  const description = fillYears(t.description);
+  const url = localeUrl(locale);
+
   return {
-    title: t("title"),
-    description: t("description"),
-    keywords:
-      "fullstack developer, web developer, Joao Godinho, godinhojoao, developer portfolio, nodejs developer, desenvolvedor, desenvolvedor web, desenvolvedor fullstack, desenvolvedor bagé, joao godinho bage",
-    creator: "Joao Godinho",
-    publisher: "Joao Godinho",
-    metadataBase: new URL(t("metadataBaseUrl")),
-    icons: ["/favicon.ico"],
-    openGraph: {
-      title: t("title"),
-      description: t("description"),
-      // images: [
-      //   {
-      //     url: 'https://godinhojoao.com/path/to/your/image.jpg',
-      //     width: 800,
-      //     height: 600,
-      //     alt: 'Joao Godinho - Fullstack Developer',
-      //   },
-      // ],
-      siteName: "Joao Godinho",
+    metadataBase: new URL(SITE_URL),
+    title: t.title,
+    description,
+    keywords: t.keywords,
+    applicationName: SITE_NAME,
+    authors: [{ name: PERSON.name, url: `${SITE_URL}/` }],
+    creator: PERSON.name,
+    publisher: PERSON.name,
+    category: "technology",
+    alternates: { canonical: url, languages: LANGUAGE_ALTERNATES },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     },
+    // og:image / twitter:image come from ./opengraph-image.tsx
+    openGraph: {
+      type: "profile",
+      url,
+      siteName: SITE_NAME,
+      title: t.title,
+      description,
+      locale: OG_LOCALE[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      firstName: PERSON.givenName,
+      lastName: PERSON.familyName,
+      username: PERSON.username,
+    },
+    twitter: { card: "summary_large_image", title: t.title, description },
+    formatDetection: { telephone: false, address: false, email: false },
   };
 }
 
@@ -46,13 +76,12 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const locales = ["en", "pt"];
-  if (!locales.includes(locale)) return redirect("/en");
-  const htmlLang = locale === "en" ? "en-US" : "pt-BR";
+  if (!isLocale(locale)) return redirect("/en");
   const currentTranslations = await getCurrentTranslations(locale);
   return (
-    <html lang={htmlLang} className="scroll-smooth scroll-auto h-full">
-      <body className={`${inter.className} scroll-smooth h-full`}>
+    <html lang={HTML_LANG[locale]} className="scroll-smooth scroll-auto h-full">
+      {/* No web font: globals.css sets `font-family: monospace` on <body>, so nothing extra to download. */}
+      <body className="scroll-smooth h-full">
         <Header translations={currentTranslations.Header} locale={locale} />
         <main style={{ overflowX: "hidden" }}>{children}</main>
         <Footer translations={currentTranslations.Footer} />

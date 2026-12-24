@@ -23,7 +23,15 @@ describe("HomeSection", () => {
   it("renders the #home section with the greeting", () => {
     const { container } = render(<HomeSection translations={en.Main.Home} />);
     expect(container.querySelector("section#home")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Hello! I'm João Godinho, Software Developer.");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Hello! I'm João Godinho, Software Developer.");
+  });
+
+  it.each([
+    ["en", en],
+    ["pt", pt],
+  ])("%s has a call to action that scrolls to the contacts", (_locale, messages) => {
+    render(<HomeSection translations={messages.Main.Home} />);
+    expect(screen.getByRole("link", { name: messages.Main.Home.cta })).toHaveAttribute("href", "#contacts");
   });
 
   it.each([
@@ -42,6 +50,9 @@ describe("LanguageSwitcher", () => {
     expect(screen.getByRole("link", { name: "pt-BR" })).toHaveAttribute("href", "/pt");
     expect(screen.getByRole("link", { name: "en-US" })).toHaveAttribute("href", "/en");
     expect(screen.getByRole("link", { name: "flag" })).toHaveAttribute("href", "/pt");
+    expect(screen.getByRole("link", { name: "pt-BR" })).toHaveAttribute("hreflang", "pt-BR");
+    expect(screen.getByRole("link", { name: "en-US" })).toHaveAttribute("hreflang", "en-US");
+    expect(screen.getByRole("link", { name: "flag" })).toHaveAttribute("hreflang", "pt-BR");
 
     rerender(<LanguageSwitcher locale="pt" flagImageAltText="flag" />);
     expect(screen.getByRole("link", { name: "flag" })).toHaveAttribute("href", "/en");
@@ -63,7 +74,7 @@ describe("SocialContacts", () => {
     ["GitHub", "https://github.com/godinhojoao", "github"],
     ["LinkedIn", "https://www.linkedin.com/in/joaogodinhoo/", "linkedin"],
     ["DevTo", "https://dev.to/godinhojoao", "devto"],
-    ["Email", "mailto: godinhojoao2003@gmail.com", "email"],
+    ["Email", "mailto:godinhojoao2003@gmail.com", "email"],
   ] as const;
 
   it.each([
@@ -75,7 +86,8 @@ describe("SocialContacts", () => {
       const img = screen.getByAltText(alt);
       expect(img.closest("a")).toHaveAttribute("href", href);
       expect(img.closest("a")).toHaveAttribute("target", "_blank");
-      expect(img.closest("a")).toHaveAttribute("rel", "noopener noreferrer");
+      // rel="me" marks the profiles as João's own (identity links); the email link doesn't get it.
+      expect(img.closest("a")).toHaveAttribute("rel", icon === "email" ? "noopener noreferrer" : "me noopener noreferrer");
       expect(decodeURIComponent(img.getAttribute("src")!)).toContain(`/icons/${icon}-${variant}-icon.svg`);
     }
   });

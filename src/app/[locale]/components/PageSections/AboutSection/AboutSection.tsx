@@ -1,11 +1,17 @@
 import Image from "next/image";
 import { Slider } from "../../Slider/Slider";
 import Link from "next/link";
+import { CERTIFICATIONS, EDUCATION, EMAIL_URL, PERSON, SKILLS } from "@/lib/site";
 
 type AboutSectionProps = {
   translations: {
     welcome: string;
     aboutMe: string;
+    photoAltText: string;
+    servicesTitle: string;
+    servicesIntro: string;
+    services: { title: string; description: string }[];
+    servicesCta: string;
     mySkills: string;
     education: string;
     computerScience: string;
@@ -13,78 +19,17 @@ type AboutSectionProps = {
     xiiAcademicJourney: string;
     inProgress: string;
     completed: string;
+    viewCertificate: string;
   };
 };
 
+const linkClassName = `
+  mb-3 text-[#004fff] text-base md:text-lg h-full flex items-center underline pr-1
+  cursor-pointer hover:text-[#0030cc] transition-all
+`;
+
 export const AboutSection = ({ translations }: AboutSectionProps) => {
-  const images = [
-    {
-      src: "/icons/technologies/nestjs.svg",
-      alt: "NestJS",
-      name: "NestJS",
-      url: "https://nestjs.com/",
-    },
-    {
-      src: "/icons/technologies/node.svg",
-      alt: "Node.js",
-      name: "Node.js",
-      url: "https://nodejs.org/",
-    },
-    {
-      src: "/icons/technologies/mongodb.svg",
-      alt: "MongoDB",
-      name: "MongoDB",
-      url: "https://www.mongodb.com/",
-    },
-    {
-      src: "/icons/technologies/postgresql.svg",
-      alt: "PostgreSQL",
-      name: "PostgreSQL",
-      url: "https://www.postgresql.org/",
-    },
-    {
-      src: "/icons/technologies/typescript.svg",
-      alt: "TypeScript",
-      name: "TypeScript",
-      url: "https://www.typescriptlang.org/",
-    },
-    {
-      src: "/icons/technologies/graphql.svg",
-      alt: "GraphQL",
-      name: "GraphQL",
-      url: "https://graphql.org/",
-    },
-    {
-      src: "/icons/technologies/aws.svg",
-      alt: "AWS",
-      name: "AWS",
-      url: "https://aws.amazon.com/",
-    },
-    {
-      src: "/icons/technologies/react.svg",
-      alt: "React",
-      name: "React",
-      url: "https://reactjs.org/",
-    },
-    {
-      src: "/icons/technologies/angular.svg",
-      alt: "Angular",
-      name: "Angular",
-      url: "https://angular.io/",
-    },
-    {
-      src: "/icons/technologies/next.svg",
-      alt: "Next.js",
-      name: "Next.js",
-      url: "https://nextjs.org/",
-    },
-    {
-      src: "/icons/technologies/jest.svg",
-      alt: "Jest",
-      name: "Jest",
-      url: "https://jestjs.io/",
-    },
-  ];
+  const images = SKILLS.map((skill) => ({ src: skill.icon, alt: skill.name, url: skill.url }));
 
   return (
     <section
@@ -94,11 +39,12 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
       <div className="flex flex-col lg:flex-row justify-between items-center gap-8">
         <div className="w-1/2 h-1/2 lg:w-4/12">
           <Image
-            src="/images/myself.jpeg"
-            height={80}
-            width={80}
+            src={PERSON.photo.path}
+            width={PERSON.photo.width}
+            height={PERSON.photo.height}
+            sizes="(min-width: 1024px) 33vw, 50vw"
             className="w-full h-full clip-hexagon"
-            alt="Joao Godinho"
+            alt={translations.photoAltText}
             loading="lazy"
           />
         </div>
@@ -113,6 +59,28 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
         </div>
       </div>
 
+      <div className="mt-10">
+        <h3 className="text-2xl lg:text-3xl font-bold text-gray-800">{translations.servicesTitle}</h3>
+        <p className="mt-2 font-normal text-md leading-6 text-gray-600">{translations.servicesIntro}</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          {translations.services.map((service) => (
+            <li
+              key={service.title}
+              className="rounded-xl border border-[#004fff]/20 bg-gradient-to-r from-white to-indigo-50 p-5 shadow-sm"
+            >
+              <h4 className="font-semibold text-[#004fff]">{service.title}</h4>
+              <p className="mt-2 text-sm leading-6 text-gray-600">{service.description}</p>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={EMAIL_URL}
+          className="mt-6 inline-block cursor-pointer rounded-lg bg-[#004fff] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-[#033091]"
+        >
+          {translations.servicesCta}
+        </a>
+      </div>
+
       <h3 className="mt-6 mb-2 text-[#004fff] font-extrabold">
         {translations.education}
       </h3>
@@ -122,14 +90,11 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
           <Link
             target="_blank"
             rel="noopener noreferrer"
-            href="https://portal.ufpel.edu.br/"
-            className="
-        mb-3 text-[#004fff] text-base md:text-lg h-full flex items-center underline pr-1
-        cursor-pointer hover:text-[#0030cc] transition-all
-      "
+            href={EDUCATION.computerScience.url}
+            className={linkClassName}
             style={{ width: "fit-content" }}
           >
-            UFPel - Universidade Federal de Pelotas
+            {EDUCATION.computerScience.name}
           </Link>
         </li>
         <li className="mb-2">
@@ -137,14 +102,11 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
           <Link
             target="_blank"
             rel="noopener noreferrer"
-            href="http://www.bage.ifsul.edu.br/"
-            className="
-        mb-3 text-[#004fff] text-base md:text-lg h-full flex items-center underline pr-1
-        cursor-pointer hover:text-[#0030cc] transition-all
-      "
+            href={EDUCATION.informaticsTechnician.url}
+            className={linkClassName}
             style={{ width: "fit-content" }}
           >
-            IFSul - Instituto Federal Sul-rio-grandense Campus Bagé
+            {EDUCATION.informaticsTechnician.name}
           </Link>
         </li>
         <li className="mb-2">
@@ -152,46 +114,27 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
           <Link
             target="_blank"
             rel="noopener noreferrer"
-            href="https://www.even3.com.br/documentos/imprimir?i=28971505.08978340.8607986.8.81456363814870389341898&cc=CC48F013-0789-4171-B501-8044D1E95B46"
-            className="
-        mb-3 text-[#004fff] text-base md:text-lg h-full flex items-center underline pr-1
-        cursor-pointer hover:text-[#0030cc] transition-all
-      "
+            href={EDUCATION.academicJourneyCertificate}
+            className={linkClassName}
             style={{ width: "fit-content" }}
           >
-            View Certificate
+            {translations.viewCertificate}
           </Link>
         </li>
-        <li className="mb-2">
-          AWS Certified Cloud Practitioner
-          <Link
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.credly.com/badges/b6b00431-de89-4002-8f95-3931e7aa35af/public_url"
-            className="
-              mb-3 text-[#004fff] text-base md:text-lg h-full flex items-center underline pr-1
-              cursor-pointer hover:text-[#0030cc] transition-all
-            "
-            style={{ width: "fit-content" }}
-          >
-            View Certificate
-          </Link>
-        </li>
-        <li className="mb-2">
-          JSNAD: OpenJS Node.js Application Developer
-          <Link
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.credly.com/badges/6be9cd6f-30c3-424c-812a-bf95defcc630/public_url"
-            className="
-          mb-3 text-[#004fff] text-base md:text-lg h-full flex items-center underline pr-1
-          cursor-pointer hover:text-[#0030cc] transition-all
-        "
-            style={{ width: "fit-content" }}
-          >
-            View Certificate
-          </Link>
-        </li>
+        {CERTIFICATIONS.map((certification) => (
+          <li key={certification.url} className="mb-2">
+            {certification.name}
+            <Link
+              target="_blank"
+              rel="noopener noreferrer"
+              href={certification.url}
+              className={linkClassName}
+              style={{ width: "fit-content" }}
+            >
+              {translations.viewCertificate}
+            </Link>
+          </li>
+        ))}
       </ul>
 
       <h3 className="mt-6 text-[#004fff] font-extrabold">

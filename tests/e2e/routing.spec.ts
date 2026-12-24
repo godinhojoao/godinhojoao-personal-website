@@ -87,25 +87,7 @@ test.describe("security", () => {
 });
 
 test.describe("static files", () => {
-  test("robots.txt allows everything and points to the sitemap", async ({ request }) => {
-    const res = await request.get("/robots.txt");
-    expect(res.status()).toBe(200);
-    const body = await res.text();
-    expect(body).toContain("User-agent: *");
-    expect(body).toContain("Allow: /");
-    expect(body).toContain("Sitemap: https://godinhojoao.com/sitemap.xml");
-  });
-
-  test("sitemap index and sitemap list both locales", async ({ request }) => {
-    const index = await request.get("/sitemap.xml");
-    expect(index.status()).toBe(200);
-    expect(await index.text()).toContain("<loc>https://godinhojoao.com/sitemap-0.xml</loc>");
-
-    const sitemap = await (await request.get("/sitemap-0.xml")).text();
-    expect(sitemap).toContain("<loc>https://godinhojoao.com/en</loc>");
-    expect(sitemap).toContain("<loc>https://godinhojoao.com/pt</loc>");
-  });
-
+  // robots.txt, sitemap.xml, manifest, llms.txt and the generated images are covered by seo.spec.ts.
   for (const path of ["/favicon.ico", "/images/myself.jpeg", "/images/en.png", "/images/pt.png", "/icons/github-light-icon.svg"]) {
     test(`serves ${path}`, async ({ request }) => {
       expect((await request.get(path)).status()).toBe(200);

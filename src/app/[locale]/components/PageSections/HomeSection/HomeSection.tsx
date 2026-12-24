@@ -1,5 +1,6 @@
 import { LanguageSwitcher } from "../../LanguageSwitcher/LanguageSwitcher";
 import { SocialContacts } from "../../SocialContacts/SocialContacts";
+import { fillYears } from "@/lib/site";
 import "./HomeSection.css";
 
 type HomeSectionProps = {
@@ -8,19 +9,12 @@ type HomeSectionProps = {
     softwareDeveloper: string;
     yearsDeveloping: string;
     flagImageAltText: string;
+    cta: string;
   };
 };
 
 export const HomeSection = ({ translations }: HomeSectionProps) => {
-  const CURRENT_YEAR = new Date().getFullYear();
-  const YEARS_DEVELOPING = CURRENT_YEAR - 2019;
-  const YEARS_DEVELOPING_PROFESSIONALLY = CURRENT_YEAR - 2021;
-  const experienceDeveloping = translations.yearsDeveloping
-    .replace("{YEARS_DEVELOPING}", YEARS_DEVELOPING.toString())
-    .replace(
-      "{YEARS_DEVELOPING_PROFESSIONALLY}",
-      YEARS_DEVELOPING_PROFESSIONALLY.toString()
-    );
+  const experienceDeveloping = fillYears(translations.yearsDeveloping);
   return (
     <section id="home" className="overflow-hidden bg-[#091a41]">
       <div className="relative isolate px-6 pt-14 lg:px-8">
@@ -39,15 +33,23 @@ export const HomeSection = ({ translations }: HomeSectionProps) => {
 
         <div className="mx-auto max-w-4xl py-14 lg:py-24">
           <div className="text-center">
-            <h2 className="text-4xl font-bold text-white sm:text-6xl">
+            {/* The page's only <h1>: name + role, the main thing search engines should associate with it. */}
+            <h1 className="text-4xl font-bold text-white sm:text-6xl">
               {translations.hello}{" "}
               <span className="text-[#004fff]">João Godinho</span>,{" "}
               {translations.softwareDeveloper}.
-            </h2>
+            </h1>
 
             <p className="mt-6 text-lg leading-8 text-white">
               {experienceDeveloping}
             </p>
+
+            <a
+              href="#contacts"
+              className="mt-8 inline-block cursor-pointer rounded-full bg-[#004fff] px-6 py-3 text-base font-semibold text-white shadow-lg shadow-[#004fff]/40 transition-all duration-300 hover:scale-105 hover:bg-[#033091]"
+            >
+              {translations.cta}
+            </a>
 
             <SocialContacts />
           </div>

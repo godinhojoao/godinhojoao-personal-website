@@ -16,6 +16,7 @@ export const LanguageSwitcher = ({
     <div className="mt-10 flex items-center justify-center">
       <Link
         href={`/pt`}
+        hrefLang="pt-BR"
         className={`text-md mr-5 font-bold ${
           isLocaleEnUS
             ? "text-[#fff]"
@@ -27,6 +28,7 @@ export const LanguageSwitcher = ({
 
       <Link
         href={`${isLocaleEnUS ? "/pt" : "/en"}`}
+        hrefLang={isLocaleEnUS ? "pt-BR" : "en-US"}
         className="transition-all hover:scale-110"
       >
         <Image
@@ -34,13 +36,14 @@ export const LanguageSwitcher = ({
           height={80}
           width={80}
           className="w-10 h-9 rounded-full"
-          style={{ objectFit: "fill" }}
+          style={{ objectFit: "cover" }}
           alt={flagImageAltText}
         />
       </Link>
 
       <Link
         href={`/en`}
+        hrefLang="en-US"
         className={`text-md ml-5 font-bold ${
           isLocaleEnUS
             ? "bg-gradient-to-r text-transparent bg-clip-text from-red-600 via-white to-blue-600"
