@@ -38,12 +38,14 @@ describe("TimelineItem", () => {
   });
 
   it.each([
-    ["left-timeline", "items-start", "text-right", "flex-row-left-timeline"],
-    ["right-timeline", "items-end", "text-left", "flex-row-right-timeline"],
-  ])("%s uses %s / %s alignment", (order, itemsClass, textClass, rowClass) => {
+    ["left-timeline", "items-start", "flex-row-left-timeline"],
+    ["right-timeline", "items-end", "flex-row-right-timeline"],
+  ])("%s uses %s / %s and left-aligned text", (order, itemsClass, rowClass) => {
     const { container } = render(<TimelineItem {...item} order={order} />);
     expect(container.firstElementChild).toHaveClass(itemsClass);
-    expect(container.querySelector(`.${textClass}`)).toBeInTheDocument();
     expect(container.querySelector(`.${rowClass}`)).toBeInTheDocument();
+    // Both sides read left-to-right, so the company link and the bullets line up with the title
+    expect(screen.getByRole("heading", { level: 3 }).parentElement).toHaveClass("text-left");
+    expect(container.querySelector(".text-right")).toBeNull();
   });
 });

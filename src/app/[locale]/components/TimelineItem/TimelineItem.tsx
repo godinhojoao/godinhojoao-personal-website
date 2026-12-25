@@ -49,11 +49,8 @@ export const TimelineItem = ({
                 isLeftTimeline ? "order-last" : "order-first"
               }`}
             ></div>
-            <div
-              className={`order-1 md:w-5/12 px-1 text-${
-                isLeftTimeline ? "right" : "left"
-              }`}
-            >
+            {/* Always left-aligned: right-aligned bullet text is hard to read and the company link can't follow it */}
+            <div className="order-1 md:w-5/12 px-1 text-left">
               <p className="mb-3 text-base text-[#004fff]">{date}</p>
               <h3 className="mb-2 font-bold text-lg md:text-2xl">{title}</h3>
               <span className="mb-2">{locationAndJobType}</span>
