@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Header } from "./components/Header/Header";
 import { Footer } from "./components/Footer/Footer";
 import { getCurrentTranslations } from "./utils/getCurrentTranslations";
@@ -20,7 +20,10 @@ import {
 
 import "./globals.css";
 
-// Prerender /en and /pt at build time (see `revalidate` in page.tsx). Other values still reach the layout and redirect.
+// Prerender /en and /pt at build time (see `revalidate` in page.tsx). Any other first segment (/anything) is a
+// real 404, not a redirect: Google treats missing URLs that redirect to the home page as soft 404s.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
@@ -81,7 +84,7 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!isLocale(locale)) return redirect("/en");
+  if (!isLocale(locale)) notFound();
   const currentTranslations = await getCurrentTranslations(locale);
   return (
     <html lang={HTML_LANG[locale]} className="scroll-smooth scroll-auto h-full">

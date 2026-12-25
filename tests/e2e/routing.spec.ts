@@ -14,10 +14,9 @@ test.describe("routing", () => {
   });
 
   for (const path of ["/es", "/does-not-exist"]) {
-    test(`unsupported locale ${path} redirects to /en`, async ({ request }) => {
+    test(`unknown first segment ${path} returns 404 (no redirect)`, async ({ request }) => {
       const res = await request.get(path, { maxRedirects: 0 });
-      expect(res.status()).toBe(307);
-      expect(res.headers().location).toBe("/en");
+      expect(res.status()).toBe(404);
     });
   }
 
