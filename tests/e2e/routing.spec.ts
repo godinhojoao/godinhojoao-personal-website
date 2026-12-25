@@ -19,8 +19,7 @@ test.describe("routing", () => {
       expect(res.status()).toBe(404);
       const html = await res.text();
       expect(html).toContain("Page not found");
-      expect(html).toContain('href="/en"');
-      expect(html).toContain('href="/pt"');
+      expect(html).toContain('href="/"'); // "/" sends the visitor on to /en or /pt
       expect(html).toMatch(/<meta name="robots" content="noindex"/);
     });
   }

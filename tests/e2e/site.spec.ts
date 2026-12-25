@@ -152,22 +152,21 @@ test("downloads no other pages in the background (no link prefetching)", async (
   expect(prefetches).toEqual([]);
 });
 
-test("404 page fits the first screen and its buttons lead to each home", async ({ page }) => {
+test("404 page shows the logo, fits the first screen and leads back home", async ({ page }) => {
   await page.goto("/en2");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
-  const viewport = page.viewportSize()!;
-  for (const name of ["Back to home", "Voltar ao início"]) {
-    const box = (await page.getByRole("link", { name }).boundingBox())!;
-    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
-    expect(box.height).toBeGreaterThanOrEqual(44);
-  }
+  const logo = page.getByRole("img", { name: "João Godinho" });
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+
+  const home = page.getByRole("link", { name: "Home", exact: true });
+  const box = (await home.boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  expect(box.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
 
-  await page.getByRole("link", { name: "Voltar ao início" }).click();
-  await expect(page).toHaveURL(/\/pt$/);
-  await page.goto("/en/anything");
-  await page.getByRole("link", { name: "Back to home" }).click();
-  await expect(page).toHaveURL(/\/en$/);
+  await home.click();
+  await expect(page).toHaveURL(/\/en$/); // Playwright's browser asks for English
 });
 
 test("language switcher toggles between English and Portuguese", async ({ page }) => {

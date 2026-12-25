@@ -106,16 +106,22 @@ test.describe("link preview images", () => {
     });
   }
 
-  for (const [path, px] of [
-    ["/icon/192", 192],
-    ["/icon/512", 512],
-    ["/apple-icon", 180],
+  // [path, size, whether the corner is transparent]. iOS rounds the apple icon itself and paints transparent corners
+  // black, so that one must be a full square; the others have their own rounded corners.
+  for (const [path, px, roundedCorners] of [
+    ["/icon/192", 192, true],
+    ["/icon/512", 512, true],
+    ["/apple-icon", 180, false],
   ] as const) {
-    test(`${path} is a ${px}px PNG icon`, async ({ request }) => {
+    test(`${path} is a ${px}px PNG icon${roundedCorners ? " with transparent corners" : ", full square for iOS"}`, async ({ request }) => {
       const res = await request.get(path);
       expect(res.status()).toBe(200);
       expect(res.headers()["content-type"]).toBe("image/png");
-      expect(await imageInfo(await res.body())).toEqual({ width: px, height: px, format: "png" });
+      const body = await res.body();
+      expect(await imageInfo(body)).toEqual({ width: px, height: px, format: "png" });
+      const { data } = await sharp(body).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const cornerAlpha = data[3];
+      expect(cornerAlpha).toBe(roundedCorners ? 0 : 255);
     });
   }
 });

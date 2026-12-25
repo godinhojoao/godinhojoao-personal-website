@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-// Inter for the generated images (social card, app icons): next/og only bundles Geist Regular, which has no
+// Inter for the generated social card: next/og only bundles Geist Regular, which has no
 // bold weight, and the site's monospace system font can't be embedded.
 // Read once per server instance; the images that use them are prerendered at build time.
 const fontsDir = join(process.cwd(), "assets/fonts");

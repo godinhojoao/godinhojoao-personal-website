@@ -70,4 +70,12 @@ describe.each([
     expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:godinhojoao2003@gmail.com");
     expect(decodeURIComponent(screen.getByAltText("GitHub").getAttribute("src")!)).toContain("github-dark-icon.svg");
   });
+
+  it("ContactSection shows the logo (decorative) above its title", () => {
+    const { container } = render(<ContactSection translations={messages.Main.Contacts} />);
+    const logo = container.querySelector("img.contacts-logo")!;
+    expect(logo).toHaveAttribute("alt", "");
+    expect(logo.getAttribute("src")).toContain("app-icon");
+    expect(logo.compareDocumentPosition(screen.getByRole("heading", { level: 2 }))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
 });

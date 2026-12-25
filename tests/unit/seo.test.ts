@@ -156,7 +156,7 @@ describe("manifest.webmanifest", () => {
   it("names the site and ships installable icons", () => {
     const result = manifest();
     expect(result).toMatchObject({ short_name: "João Godinho", start_url: "/", theme_color: "#091a41" });
-    expect(result.icons?.map((i) => i.sizes)).toEqual(["48x48", "192x192", "512x512", "180x180"]);
+    expect(result.icons?.map((i) => i.sizes)).toEqual(["16x16 32x32 48x48", "192x192", "512x512", "180x180"]);
   });
 });
 

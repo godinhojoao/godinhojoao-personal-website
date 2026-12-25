@@ -1,6 +1,8 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { logo } from "@/lib/logo";
 import "./Header.css";
 
 type HeaderProps = {
@@ -54,6 +56,16 @@ export const Header = ({ translations, locale }: HeaderProps) => {
 
   return (
     <header className="site-header">
+      {/* The logo in the top-left corner, back to the top. Wide screens only (Header.css), where it can't cover the content */}
+      <Link
+        href={`/${locale}/#home`}
+        prefetch={false}
+        className="corner-logo"
+        aria-label="João Godinho"
+        onClick={() => setActiveLink("/home")}
+      >
+        <Image src={logo} alt="" width={44} height={44} loading="eager" />
+      </Link>
       <nav className="glass-nav">
         <ul>
           {navLinks.map((link) => {

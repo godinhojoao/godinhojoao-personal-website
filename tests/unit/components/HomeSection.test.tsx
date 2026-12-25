@@ -99,4 +99,11 @@ describe("Footer", () => {
       "© 2031 Todos os direitos reservados | Desenvolvido por João Godinho",
     );
   });
+
+  it("shows the logo (decorative) next to the text", () => {
+    render(<Footer translations={pt.Footer} />);
+    const logo = screen.getByRole("contentinfo").querySelector("img.footer-logo")!;
+    expect(logo).toHaveAttribute("alt", "");
+    expect(logo.getAttribute("src")).toContain("app-icon");
+  });
 });

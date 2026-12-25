@@ -1,5 +1,5 @@
-/* 404 page (global-not-found.tsx). Standalone: it doesn't load globals.css, so it repeats the few hero styles
-   it needs (navy background, drifting blue glow, monospace font, blue pill buttons). */
+/* 404 page (global-not-found.tsx): the logo large on the left, text and button on the right; stacked on phones.
+   Standalone: it doesn't load globals.css, so it repeats the few site styles it needs (navy, monospace, blue pill button). */
 *,
 *::before,
 *::after {
@@ -12,92 +12,63 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 32px 20px;
+  padding: 40px 24px;
   overflow-x: hidden;
-  background: #091a41;
+  background: linear-gradient(180deg, #0d2260, #091a41 60%);
   color: #fff;
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   -webkit-font-smoothing: antialiased;
 }
 
-.nf-blobs {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.nf-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.55;
-  background: radial-gradient(circle at 30% 30%, #808cff, #003ec0 55%, transparent 72%);
-}
-.nf-blob-1 {
-  width: min(760px, 120vw);
-  height: 520px;
-  left: calc(50% - min(560px, 90vw));
-  top: -160px;
-}
-.nf-blob-2 {
-  width: min(680px, 110vw);
-  height: 480px;
-  right: calc(50% - min(640px, 95vw));
-  bottom: -180px;
-  opacity: 0.4;
+.nf-main {
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 6vw, 72px);
+  max-width: 900px;
 }
 
-.nf-main {
-  position: relative;
-  width: 100%;
-  max-width: 760px;
-  text-align: center;
+.nf-logo {
+  /* Also bounded by the height, so everything fits the first screen of a phone held sideways */
+  width: clamp(120px, min(22vw, 40vh), 220px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.5));
 }
 
 .nf-code {
-  /* Also bounded by the height, so the buttons stay on the first screen of a phone held sideways */
-  font-size: clamp(88px, min(30vw, 27vh), 220px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   color: #3d7bff;
-  text-shadow: 0 10px 60px rgba(0, 79, 255, 0.45);
 }
 
 .nf-title {
   margin-top: 12px;
-  font-size: clamp(28px, 5.5vw, 44px);
+  font-size: clamp(30px, 5.5vw, 58px);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
-.nf-title-pt {
-  margin-top: 8px;
-  font-size: clamp(18px, 3vw, 24px);
-  line-height: 1.4;
-  color: #a9c2f7;
-}
-
-.nf-actions {
-  margin-top: clamp(24px, min(6vw, 6vh), 44px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
+.nf-rule {
+  width: 56px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 2px;
+  background: #004fff;
 }
 
 .nf-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 60px;
-  padding: 16px 32px;
+  min-height: 56px;
+  margin-top: 30px;
+  padding: 15px 34px;
   border-radius: 999px;
   background: #004fff;
   box-shadow: 0 8px 26px rgba(0, 79, 255, 0.4);
   color: #fff;
-  font: 600 19px system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  font: 600 18px system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
   text-decoration: none;
   transition:
     transform 0.2s ease-out,
@@ -113,51 +84,46 @@
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
-.nf-btn img {
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 
-/* Phones: one full-width button per row, easy to hit with a thumb */
-@media (max-width: 560px) {
-  .nf-actions {
+/* Phones: logo on top, everything centred, full-width button */
+@media (max-width: 640px) {
+  .nf-main {
     flex-direction: column;
-    align-items: stretch;
-    max-width: 360px;
+    gap: 28px;
+    text-align: center;
+  }
+  .nf-rule {
     margin-left: auto;
     margin-right: auto;
+  }
+  .nf-btn {
+    width: 100%;
+    max-width: 340px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .nf-blob {
-    animation:
-      nf-drift 8s ease-in-out infinite alternate,
-      nf-pulse 6s ease-in-out infinite;
+  .nf-text > * {
+    animation: nf-up 0.6s ease-out both;
   }
-  .nf-blob-2 {
-    animation-duration: 10s, 7s;
-    animation-delay: -4s, -2s;
+  .nf-text > :nth-child(2) {
+    animation-delay: 0.08s;
   }
-}
-@keyframes nf-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
+  .nf-text > :nth-child(3) {
+    animation-delay: 0.16s;
   }
-  50% {
-    transform: translate3d(90px, 50px, 0) scale(1.1);
-  }
-  100% {
-    transform: translate3d(-70px, -50px, 0) scale(0.94);
+  .nf-text > :nth-child(4) {
+    animation-delay: 0.24s;
   }
 }
-@keyframes nf-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
+@keyframes nf-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
-  50% {
-    opacity: 0.32;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

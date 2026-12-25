@@ -4,4 +4,21 @@
   font-size: 14px;
   color: #636b79; /* 4.5:1+ on the light background */
   text-align: center;
+  /* Logo next to the text, the pair centred; on narrow phones the text wraps beside it */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.footer-logo {
+  flex-shrink: 0;
+}
+
+/* Narrow phones: logo above the text, so the text keeps the full width (2 lines instead of 3) */
+@media (max-width: 480px) {
+  .site-footer {
+    flex-direction: column;
+    gap: 8px;
+  }
 }

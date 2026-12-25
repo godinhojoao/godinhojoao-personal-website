@@ -4,6 +4,12 @@
   text-align: center;
 }
 
+.contacts-logo {
+  display: block;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 12px 24px rgba(9, 26, 65, 0.3));
+}
+
 .contacts-title {
   color: var(--blue);
 }

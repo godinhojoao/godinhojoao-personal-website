@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { logo } from "@/lib/logo";
 import "./Footer.css";
 
 type FooterProps = {
@@ -12,6 +14,7 @@ export const Footer = ({ translations }: FooterProps) => {
 
   return (
     <footer className="site-footer">
+      <Image className="footer-logo" src={logo} alt="" width={28} height={28} />
       <p>
         &copy; {currentYear} {translations.allRightsReserved} | {translations.developedBy}
         João Godinho

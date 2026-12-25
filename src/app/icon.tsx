@@ -1,4 +1,4 @@
-import { monogram } from "@/lib/monogram";
+import { appIcon } from "@/lib/appIcon";
 
 // PNG icons for Android / PWA install and search results (favicon.ico stays for legacy browsers).
 const SIZES = [192, 512];
@@ -8,5 +8,5 @@ export function generateImageMetadata() {
 }
 
 export default async function Icon({ id }: { id: Promise<string | number> }) {
-  return monogram(Number(await id));
+  return appIcon(Number(await id));
 }
