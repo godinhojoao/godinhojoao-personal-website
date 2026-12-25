@@ -16,8 +16,9 @@
   border-radius: 999px;
   background: rgba(2, 0, 38, 0.45);
   border: 1px solid rgba(128, 140, 255, 0.22);
-  backdrop-filter: blur(20px) saturate(1.7);
+  /* Prefixed first: in the other order the CSS minifier keeps only the -webkit- one, which Chrome ignores */
   -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
   box-shadow: 0 0 22px rgba(0, 79, 255, 0.2);
 }
 

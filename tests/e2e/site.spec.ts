@@ -169,6 +169,19 @@ test("404 page shows the logo, fits the first screen and leads back home", async
   await expect(page).toHaveURL(/\/en$/); // Playwright's browser asks for English
 });
 
+// Regression: the CSS minifier kept only `-webkit-backdrop-filter` when it came after `backdrop-filter`, so Chrome
+// drew no blur and the hero heading showed through the menu, sharp, when scrolled under it (reported on mobile).
+test("the menu and the experience cards blur what scrolls behind them", async ({ page }) => {
+  await open(page, "/en");
+  const nav = page.locator(".glass-nav");
+  const navBottom = (await nav.boundingBox())!.y + (await nav.boundingBox())!.height;
+  const h1Top = (await page.getByRole("heading", { level: 1 }).boundingBox())!.y;
+  await page.evaluate((y) => window.scrollTo(0, y), h1Top - navBottom + 20); // the heading's first line now under the menu
+
+  await expect(nav).toHaveCSS("backdrop-filter", "blur(20px) saturate(1.7)");
+  await expect(page.locator(".role").first()).toHaveCSS("backdrop-filter", "blur(6px)");
+});
+
 test("language switcher toggles between English and Portuguese", async ({ page }) => {
   await open(page, "/en");
   await page.getByRole("link", { name: "pt-BR" }).click();

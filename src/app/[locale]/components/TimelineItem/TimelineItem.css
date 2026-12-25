@@ -10,8 +10,9 @@
   border: var(--border) solid rgba(169, 194, 247, 0.18);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(6px);
+  /* Prefixed first: in the other order the CSS minifier keeps only the -webkit- one, which Chrome ignores */
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .role:hover {
   border-color: rgba(110, 155, 255, 0.55);
