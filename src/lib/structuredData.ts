@@ -21,9 +21,9 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 /**
- * schema.org graph for one locale: WebSite + ProfilePage + Person (+ the services offered).
+ * schema.org graph for one locale: WebSite + ProfilePage + Person.
  * Google uses ProfilePage/Person for rich results and the knowledge panel, and AI search engines use it
- * to answer "who is João Godinho / who can build X". Every fact here also appears on the page.
+ * to answer "who is João Godinho". Every fact here also appears on the page.
  */
 export function buildStructuredData(locale: Locale, messages: Messages) {
   const pageUrl = localeUrl(locale);
@@ -50,7 +50,7 @@ export function buildStructuredData(locale: Locale, messages: Messages) {
     email: `mailto:${PERSON.email}`,
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "business inquiries",
+      contactType: "personal",
       email: PERSON.email,
       url: `${pageUrl}#contacts`,
       availableLanguage: ["Portuguese", "English"],
@@ -96,16 +96,6 @@ export function buildStructuredData(locale: Locale, messages: Messages) {
       credentialCategory: "certification",
       url: certification.url,
       recognizedBy: { "@type": "Organization", name: certification.issuer },
-    })),
-    makesOffer: messages.Main.About.services.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.title,
-        description: service.description,
-        provider: { "@id": PERSON_ID },
-        areaServed: "Worldwide",
-      },
     })),
     sameAs: Object.values(SOCIAL_PROFILES),
   };

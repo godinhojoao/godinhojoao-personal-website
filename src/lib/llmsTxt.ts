@@ -38,12 +38,6 @@ export function buildLlmsTxt(now = new Date()) {
     `- Location: ${PERSON.address.locality}, Rio Grande do Sul, Brazil (works remotely)`,
     "- Languages: Portuguese (native), English",
     "",
-    "## Services",
-    "",
-    about.servicesIntro,
-    "",
-    ...about.services.map((service) => `- **${service.title}**: ${service.description}`),
-    "",
     "## Experience",
     "",
     ...en.Main.Experiences.timelineData.flatMap((job) => [

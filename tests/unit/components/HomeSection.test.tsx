@@ -27,14 +27,6 @@ describe("HomeSection", () => {
   });
 
   it.each([
-    ["en", en],
-    ["pt", pt],
-  ])("%s has a call to action that scrolls to the contacts", (_locale, messages) => {
-    render(<HomeSection translations={messages.Main.Home} />);
-    expect(screen.getByRole("link", { name: messages.Main.Home.cta })).toHaveAttribute("href", "#contacts");
-  });
-
-  it.each([
     ["en", en, "en.png", "Flag of the United States"],
     ["pt", pt, "pt.png", "Bandeira do Brasil"],
   ])("shows the %s flag for %s translations", (_locale, messages, flagFile, alt) => {

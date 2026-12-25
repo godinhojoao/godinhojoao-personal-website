@@ -1,5 +1,4 @@
 import { SocialContacts } from "../../SocialContacts/SocialContacts";
-import { EMAIL_URL, PERSON } from "@/lib/site";
 
 type ContactSectionProps = {
   translations: {
@@ -19,12 +18,6 @@ export function ContactSection({ translations }: ContactSectionProps) {
           <p className="mt-6 text-lg leading-8 text-black">
             {translations.contactMe}
           </p>
-          <a
-            href={EMAIL_URL}
-            className="mt-4 mx-auto text-lg font-semibold text-[#004fff] underline hover:text-[#0030cc] transition-all"
-          >
-            {PERSON.email}
-          </a>
 
           <SocialContacts useDarkIcons={true} />
         </div>

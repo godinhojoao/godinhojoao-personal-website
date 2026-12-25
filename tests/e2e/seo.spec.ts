@@ -77,11 +77,10 @@ for (const [bot, userAgent] of Object.entries(CRAWLERS)) {
       await page.goto("/en");
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toHaveText(`${en.Main.Home.hello} João Godinho, ${en.Main.Home.softwareDeveloper}.`);
-      for (const service of en.Main.About.services) await expect(page.getByText(service.title, { exact: true })).toBeAttached();
       for (const job of en.Main.Experiences.timelineData) {
         await expect(page.locator("#experiences h3", { hasText: job.title }).first()).toBeAttached();
       }
-      await expect(page.locator("#contacts").getByRole("link", { name: "godinhojoao2003@gmail.com" })).toBeAttached();
+      await expect(page.locator('#contacts a[href="mailto:godinhojoao2003@gmail.com"]')).toBeAttached();
       // The blog renders in place (no next/dynamic "Loading..." fallback, no hidden streamed copy).
       await expect(page.locator("main > section#blog")).toBeAttached();
       await expect(page.getByText("Loading...", { exact: true })).toHaveCount(0);

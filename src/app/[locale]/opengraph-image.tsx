@@ -97,15 +97,11 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
             right: 72,
             bottom: 40,
             display: "flex",
-            justifyContent: "space-between",
+            justifyContent: "flex-end",
             alignItems: "center",
             fontSize: 24,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 12, color: "#d6e0ff" }}>
-            <div style={{ width: 12, height: 12, borderRadius: 9999, backgroundColor: "#22c55e" }} />
-            {t.Metadata.ogImageCta}
-          </div>
           <div style={{ fontWeight: 700, color: "#ffffff" }}>{SITE_URL.replace("https://", "")}</div>
         </div>
       </div>

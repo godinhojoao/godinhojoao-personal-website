@@ -1,12 +1,11 @@
 {
   "Metadata": {
     "title": "João Godinho | Software Developer · Node.js, React, AWS",
-    "description": "Full stack software developer with {YEARS_DEVELOPING_PROFESSIONALLY}+ years of experience in Node.js, TypeScript, React and AWS. Web apps, APIs and automations. Open to freelance work.",
-    "keywords": "João Godinho, Joao Godinho, godinhojoao, software developer, full stack developer, full stack software engineer, freelance developer, hire a developer, Node.js developer, TypeScript developer, React developer, Next.js developer, NestJS developer, backend developer, AWS, Azure, Brazilian software engineer, remote developer",
+    "description": "Full stack software developer with {YEARS_DEVELOPING_PROFESSIONALLY}+ years of experience in Node.js, TypeScript, React and AWS, building web apps, APIs and automations.",
+    "keywords": "João Godinho, Joao Godinho, godinhojoao, software developer, full stack developer, full stack software engineer, Node.js developer, TypeScript developer, React developer, Next.js developer, NestJS developer, backend developer, AWS, Azure, Brazilian software engineer",
     "jobTitle": "Software Developer",
     "ogImageAlt": "João Godinho, Software Developer: web apps, APIs, cloud and automation with Node.js, TypeScript, React and AWS",
-    "ogImageTagline": "Web apps · APIs · Cloud · Automation",
-    "ogImageCta": "Open to freelance & remote work"
+    "ogImageTagline": "Web apps · APIs · Cloud · Automation"
   },
   "Header": {
     "home": "Home",
@@ -24,8 +23,7 @@
       "hello": "Hello! I'm ",
       "softwareDeveloper": "Software Developer",
       "yearsDeveloping": "Web Developer passionate about solving problems with code for over {YEARS_DEVELOPING} years, {YEARS_DEVELOPING_PROFESSIONALLY} of which have been professional. I work across the spectrum of development, from frontend to backend, as well as automating reports and repetitive tasks with scripts. My mission is to solve problems through software.",
-      "flagImageAltText": "Flag of the United States",
-      "cta": "Let's work together"
+      "flagImageAltText": "Flag of the United States"
     },
     "About": {
       "welcome": "Hello! Welcome to my website.",
@@ -38,28 +36,7 @@
       "inProgress": "In progress",
       "completed": "Completed",
       "photoAltText": "Photo of João Godinho, Software Developer",
-      "viewCertificate": "View certificate",
-      "servicesTitle": "How I can help you",
-      "servicesIntro": "Open to freelance projects and remote opportunities. Here is what I can build for your business:",
-      "services": [
-        {
-          "title": "Full stack web applications",
-          "description": "Complete web apps, from database and API to a fast, responsive interface, built with Node.js, TypeScript, React, Next.js and Angular."
-        },
-        {
-          "title": "Backend & APIs",
-          "description": "Reliable REST and GraphQL APIs with Node.js and NestJS, backed by PostgreSQL, MySQL, MongoDB and Redis, and covered by automated tests."
-        },
-        {
-          "title": "Cloud, DevOps & cost optimization",
-          "description": "AWS and Azure infrastructure, CI/CD pipelines and database migrations, focused on lowering cloud costs and improving reliability."
-        },
-        {
-          "title": "Automation & reports",
-          "description": "Scripts, scheduled jobs and Excel/PDF reports that remove repetitive work and turn your data into decisions."
-        }
-      ],
-      "servicesCta": "Tell me about your project"
+      "viewCertificate": "View Certificate"
     },
     "Experiences": {
       "title": "Experiences",

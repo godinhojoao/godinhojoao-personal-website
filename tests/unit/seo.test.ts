@@ -115,7 +115,7 @@ describe.each(locales)("structured data (/$locale)", ({ locale, messages, inLang
     expect(person.sameAs).toEqual(Object.values(SOCIAL_PROFILES));
     expect(person.knowsAbout).toEqual(expect.arrayContaining(SKILLS.map((s) => s.name)));
     expect(person.hasCredential.map((c) => c.url)).toEqual(CERTIFICATIONS.map((c) => c.url));
-    expect(person.makesOffer.map((offer) => offer.itemOffered.name)).toEqual(messages.Main.About.services.map((s) => s.title));
+    expect(person).not.toHaveProperty("makesOffer");
   });
 
   it("serializes to valid JSON that cannot break out of the <script> tag", () => {
@@ -170,8 +170,7 @@ describe("llms.txt", () => {
     expect(summary).toBe(`> ${fillYears(en.Metadata.description, new Date("2026-06-15T12:00:00Z"))}`);
   });
 
-  it("covers services, every job, certifications and contacts", () => {
-    for (const service of en.Main.About.services) expect(text).toContain(service.title);
+  it("covers every job, certifications and contacts", () => {
     for (const job of en.Main.Experiences.timelineData) expect(text).toContain(`### ${job.title} at ${job.companyName} (${job.date})`);
     for (const certification of CERTIFICATIONS) expect(text).toContain(certification.url);
     for (const url of Object.values(SOCIAL_PROFILES)) expect(text).toContain(url);

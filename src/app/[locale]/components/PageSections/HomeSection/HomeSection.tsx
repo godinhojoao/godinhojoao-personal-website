@@ -9,7 +9,6 @@ type HomeSectionProps = {
     softwareDeveloper: string;
     yearsDeveloping: string;
     flagImageAltText: string;
-    cta: string;
   };
 };
 
@@ -43,13 +42,6 @@ export const HomeSection = ({ translations }: HomeSectionProps) => {
             <p className="mt-6 text-lg leading-8 text-white">
               {experienceDeveloping}
             </p>
-
-            <a
-              href="#contacts"
-              className="mt-8 inline-block cursor-pointer rounded-full bg-[#004fff] px-6 py-3 text-base font-semibold text-white shadow-lg shadow-[#004fff]/40 transition-all duration-300 hover:scale-105 hover:bg-[#033091]"
-            >
-              {translations.cta}
-            </a>
 
             <SocialContacts />
           </div>

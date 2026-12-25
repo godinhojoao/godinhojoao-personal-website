@@ -34,20 +34,6 @@ describe.each([
     expect(skills.map((alt) => screen.getByAltText(alt).closest("a")?.getAttribute("target"))).toEqual(skills.map(() => "_blank"));
   });
 
-  it("AboutSection lists the services with a call to action by email", () => {
-    render(<AboutSection translations={messages.Main.About} />);
-    const heading = screen.getByRole("heading", { level: 3, name: messages.Main.About.servicesTitle });
-    expect(heading).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent)).toEqual(
-      messages.Main.About.services.map((s) => s.title),
-    );
-    for (const service of messages.Main.About.services) expect(screen.getByText(service.description)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: messages.Main.About.servicesCta })).toHaveAttribute(
-      "href",
-      "mailto:godinhojoao2003@gmail.com",
-    );
-  });
-
   it("ExperiencesSection renders #experiences with every timeline item in order", () => {
     const { container } = render(<ExperiencesSection translations={messages.Main.Experiences} />);
     expect(container.querySelector("section#experiences")).toBeInTheDocument();
@@ -62,10 +48,7 @@ describe.each([
     expect(container.querySelector("section#contacts")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: messages.Main.Contacts.infos })).toBeInTheDocument();
     expect(screen.getByText(messages.Main.Contacts.contactMe)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "godinhojoao2003@gmail.com" })).toHaveAttribute(
-      "href",
-      "mailto:godinhojoao2003@gmail.com",
-    );
+    expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:godinhojoao2003@gmail.com");
     expect(decodeURIComponent(screen.getByAltText("GitHub").getAttribute("src")!)).toContain("github-dark-icon.svg");
   });
 });

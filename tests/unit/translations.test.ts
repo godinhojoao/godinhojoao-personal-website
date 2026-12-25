@@ -88,14 +88,4 @@ describe("translations", () => {
     expect(messages.Metadata.title).toContain(messages.Metadata.jobTitle);
   });
 
-  it.each([
-    ["en", en],
-    ["pt", pt],
-  ])("%s lists 4 services, each with a title and a description", (_locale, messages) => {
-    expect(messages.Main.About.services).toHaveLength(4);
-    for (const service of messages.Main.About.services) {
-      expect(service.title.length).toBeGreaterThan(3);
-      expect(service.description.length).toBeGreaterThan(40);
-    }
-  });
 });

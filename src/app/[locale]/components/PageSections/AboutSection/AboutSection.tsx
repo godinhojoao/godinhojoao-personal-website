@@ -1,17 +1,13 @@
 import Image from "next/image";
 import { Slider } from "../../Slider/Slider";
 import Link from "next/link";
-import { CERTIFICATIONS, EDUCATION, EMAIL_URL, PERSON, SKILLS } from "@/lib/site";
+import { CERTIFICATIONS, EDUCATION, PERSON, SKILLS } from "@/lib/site";
 
 type AboutSectionProps = {
   translations: {
     welcome: string;
     aboutMe: string;
     photoAltText: string;
-    servicesTitle: string;
-    servicesIntro: string;
-    services: { title: string; description: string }[];
-    servicesCta: string;
     mySkills: string;
     education: string;
     computerScience: string;
@@ -57,28 +53,6 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
             {translations.aboutMe}
           </p>
         </div>
-      </div>
-
-      <div className="mt-10">
-        <h3 className="text-2xl lg:text-3xl font-bold text-gray-800">{translations.servicesTitle}</h3>
-        <p className="mt-2 font-normal text-md leading-6 text-gray-600">{translations.servicesIntro}</p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {translations.services.map((service) => (
-            <li
-              key={service.title}
-              className="rounded-xl border border-[#004fff]/20 bg-gradient-to-r from-white to-indigo-50 p-5 shadow-sm"
-            >
-              <h4 className="font-semibold text-[#004fff]">{service.title}</h4>
-              <p className="mt-2 text-sm leading-6 text-gray-600">{service.description}</p>
-            </li>
-          ))}
-        </ul>
-        <a
-          href={EMAIL_URL}
-          className="mt-6 inline-block cursor-pointer rounded-lg bg-[#004fff] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-[#033091]"
-        >
-          {translations.servicesCta}
-        </a>
       </div>
 
       <h3 className="mt-6 mb-2 text-[#004fff] font-extrabold">
