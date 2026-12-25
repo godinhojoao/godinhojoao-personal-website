@@ -13,10 +13,15 @@ test.describe("routing", () => {
     expect(res.headers().location).toBe("/en");
   });
 
-  for (const path of ["/es", "/does-not-exist"]) {
-    test(`unknown first segment ${path} returns 404 (no redirect)`, async ({ request }) => {
+  for (const path of ["/es", "/does-not-exist", "/en2", "/en/anything"]) {
+    test(`unknown URL ${path} returns 404 (no redirect) with the site's 404 page`, async ({ request }) => {
       const res = await request.get(path, { maxRedirects: 0 });
       expect(res.status()).toBe(404);
+      const html = await res.text();
+      expect(html).toContain("Page not found");
+      expect(html).toContain('href="/en"');
+      expect(html).toContain('href="/pt"');
+      expect(html).toMatch(/<meta name="robots" content="noindex"/);
     });
   }
 

@@ -1,0 +1,170 @@
+/* 404 page (global-not-found.tsx). Standalone: it doesn't load globals.css, so it repeats the few hero styles
+   it needs (navy background, drifting blue glow, monospace font, blue pill buttons). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.nf {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  overflow-x: hidden;
+  background: #091a41;
+  color: #fff;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nf-blobs {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nf-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  background: radial-gradient(circle at 30% 30%, #808cff, #003ec0 55%, transparent 72%);
+}
+.nf-blob-1 {
+  width: min(760px, 120vw);
+  height: 520px;
+  left: calc(50% - min(560px, 90vw));
+  top: -160px;
+}
+.nf-blob-2 {
+  width: min(680px, 110vw);
+  height: 480px;
+  right: calc(50% - min(640px, 95vw));
+  bottom: -180px;
+  opacity: 0.4;
+}
+
+.nf-main {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+}
+
+.nf-code {
+  /* Also bounded by the height, so the buttons stay on the first screen of a phone held sideways */
+  font-size: clamp(88px, min(30vw, 27vh), 220px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #3d7bff;
+  text-shadow: 0 10px 60px rgba(0, 79, 255, 0.45);
+}
+
+.nf-title {
+  margin-top: 12px;
+  font-size: clamp(28px, 5.5vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.nf-title-pt {
+  margin-top: 8px;
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.4;
+  color: #a9c2f7;
+}
+
+.nf-actions {
+  margin-top: clamp(24px, min(6vw, 6vh), 44px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: #004fff;
+  box-shadow: 0 8px 26px rgba(0, 79, 255, 0.4);
+  color: #fff;
+  font: 600 19px system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease-out,
+    background-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+.nf-btn:hover {
+  transform: scale(1.04);
+  background: #033091;
+  box-shadow: 0 10px 30px rgba(0, 79, 255, 0.55);
+}
+.nf-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.nf-btn img {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Phones: one full-width button per row, easy to hit with a thumb */
+@media (max-width: 560px) {
+  .nf-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nf-blob {
+    animation:
+      nf-drift 8s ease-in-out infinite alternate,
+      nf-pulse 6s ease-in-out infinite;
+  }
+  .nf-blob-2 {
+    animation-duration: 10s, 7s;
+    animation-delay: -4s, -2s;
+  }
+}
+@keyframes nf-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(90px, 50px, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-70px, -50px, 0) scale(0.94);
+  }
+}
+@keyframes nf-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-btn {
+    transition: none;
+  }
+  .nf-btn:hover {
+    transform: none;
+  }
+}

@@ -152,6 +152,24 @@ test("downloads no other pages in the background (no link prefetching)", async (
   expect(prefetches).toEqual([]);
 });
 
+test("404 page fits the first screen and its buttons lead to each home", async ({ page }) => {
+  await page.goto("/en2");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+  const viewport = page.viewportSize()!;
+  for (const name of ["Back to home", "Voltar ao início"]) {
+    const box = (await page.getByRole("link", { name }).boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+
+  await page.getByRole("link", { name: "Voltar ao início" }).click();
+  await expect(page).toHaveURL(/\/pt$/);
+  await page.goto("/en/anything");
+  await page.getByRole("link", { name: "Back to home" }).click();
+  await expect(page).toHaveURL(/\/en$/);
+});
+
 test("language switcher toggles between English and Portuguese", async ({ page }) => {
   await open(page, "/en");
   await page.getByRole("link", { name: "pt-BR" }).click();

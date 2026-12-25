@@ -17,7 +17,8 @@ const nextConfig = {
   poweredByHeader: false,
   // CSS goes inside the HTML (~6 KB gzipped) instead of separate files: the first paint no longer waits for an
   // extra round trip, which costs ~0.5s on slow 4G and ~2s on 3G. Production builds only.
-  experimental: { inlineCss: true },
+  // globalNotFound: src/app/global-not-found.tsx is the 404 page for every unknown URL (the root layout is in [locale]).
+  experimental: { inlineCss: true, globalNotFound: true },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
