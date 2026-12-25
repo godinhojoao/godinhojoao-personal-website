@@ -1,15 +1,55 @@
-@keyframes animate-home-background {
-  from {
-    top: 2rem;
-  }
-  100% {
-    top: -3rem;
-    transform: translate3d(-50%, 0, 0);
-  }
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 92vh;
+  padding: 120px 0 90px;
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
 }
 
-@media screen and (min-width: 769px) {
-  .animate-home-background {
-    animation: animate-home-background 3s alternate-reverse infinite;
+.hero-blob-1 {
+  width: 760px;
+  height: 520px;
+  left: calc(50% - 560px);
+  top: -160px;
+}
+.hero-blob-2 {
+  width: 680px;
+  height: 480px;
+  right: calc(50% - 640px);
+  bottom: -180px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font: 800 clamp(34px, 5.4vw, 60px) / 1.15 var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.hero-name {
+  color: #3d7bff;
+}
+
+.hero p {
+  max-width: 780px;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.75;
+  color: #e3eafb;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 96px 0 64px;
   }
 }

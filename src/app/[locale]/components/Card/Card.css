@@ -1,0 +1,59 @@
+.post {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #fff, #e8ecff);
+  color: #0b1533;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* Cover zooms out slightly when the card is hovered */
+.post-cover {
+  overflow: hidden;
+}
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 420;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 0.45s ease-out;
+}
+.post:hover .post-cover img {
+  transform: scale(1);
+}
+
+.post-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 24px;
+}
+
+.post-tags {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: #636b79; /* 4.5:1+ on the light background */
+}
+
+.post-title {
+  font: 700 20px / 1.35 var(--mono);
+}
+
+.post-description {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #374151;
+}
+
+/* Smaller variant of .btn (globals.css), pinned to the bottom of the card. Two classes so it wins over .btn. */
+.post .post-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}

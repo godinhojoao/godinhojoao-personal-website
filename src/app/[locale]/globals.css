@@ -1,72 +1,180 @@
 @import "tailwindcss";
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --navy: #091a41;
+  --blue: #004fff;
+  --blue-hover: #033091;
+  --blue-soft: #6e9bff;
+  --glow-1: #003ec0;
+  --glow-2: #808cff;
+  --nav-text: #a9c2f7;
+  --paper: #f3f6ff; /* light sections */
+  --ink: #1f2a44;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
   font-size: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    font-size: 12px;
-  }
-}
-
 body {
-  color: black;
-  background: white;
-  font-family: monospace, sans-serif !important;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
 }
 
-.clip-hexagon {
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+/* Content column shared by every section; sits above the glow blobs */
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-.drop-shadow-on-hover:hover {
-  transition: all 250ms ease-in-out;
-  filter: drop-shadow(2px 2px 2px #48558a);
+.section-title {
+  font: 800 clamp(30px, 4vw, 40px) / 1.2 var(--mono);
+  letter-spacing: -0.02em;
 }
 
-/* animations */
-@keyframes slide {
-  0%,
-  100% {
-    transform: translateZ(0);
-  }
-  100% {
-    transform: translate3d(-55%, 0, 0);
-  }
+/* Blue pill button (blog "Read more" / "See more") */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 16px var(--sans);
+  color: #fff;
+  background: var(--blue);
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 8px 26px rgba(0, 79, 255, 0.4);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease-out,
+    background-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+.btn:hover {
+  transform: scale(1.04);
+  background: var(--blue-hover);
+  box-shadow: 0 10px 30px rgba(0, 79, 255, 0.55);
 }
 
-.animation-slider {
-  display: flex;
-  width: 200%;
-  animation: slide 15s linear infinite;
+/*
+ * Drifting, pulsing glow behind the navy sections (size/position set per section). .blobs clips it to the section.
+ * It moves ~25-30px/s, like the previous site's hero background; slower than that, the blur makes it look static.
+ */
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-
-@keyframes scale {
-  0%,
-  100% {
-    transform: scale(1);
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  background: radial-gradient(circle at 30% 30%, var(--glow-2), var(--glow-1) 55%, transparent 72%);
+  animation:
+    blob-drift 8s ease-in-out infinite alternate,
+    blob-pulse 6s ease-in-out infinite;
+}
+.blob-2 {
+  opacity: 0.4;
+  animation-duration: 10s, 7s;
+  animation-delay: -4s, -2s;
+}
+@keyframes blob-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: scale(1.1);
+    transform: translate3d(90px, 50px, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-70px, -50px, 0) scale(0.94);
+  }
+}
+@keyframes blob-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.32;
   }
 }
 
-.animate-scale {
-  animation: scale 2s infinite;
+/* Hover lift for cards. Uses `transform`, so it never fights the reveal (which uses `translate`). */
+.lift {
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+.lift:hover {
+  transform: translateY(-4px);
 }
 
-.pause-animation-on-hover:hover {
-  animation-play-state: paused;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * Hero entrance: the heading and intro are there from the first paint (they are the page's largest
+   * content, and fading them in from opacity 0 would delay it); the links below them fade up after.
+   */
+  .enter > :nth-child(n + 3) {
+    animation: fade-up 0.6s ease-out both;
+  }
+  .enter > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .enter > :nth-child(4) {
+    animation-delay: 0.2s;
+  }
+
+  /*
+   * Fade up the first time an element scrolls into view. RevealOnScroll adds .reveal-ready to <html> and
+   * .is-revealed to each element, so without JavaScript nothing is ever hidden. `translate` (not `transform`)
+   * keeps it independent from the .lift hover.
+   */
+  .reveal-ready .reveal {
+    transition:
+      opacity 0.5s ease-out,
+      translate 0.5s ease-out;
+  }
+  .reveal-ready .reveal.lift {
+    transition:
+      opacity 0.5s ease-out,
+      translate 0.5s ease-out,
+      transform 0.2s ease-out,
+      box-shadow 0.2s ease-out,
+      border-color 0.2s ease-out;
+  }
+  .reveal-ready .reveal:not(.is-revealed) {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

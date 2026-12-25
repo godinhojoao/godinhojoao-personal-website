@@ -123,25 +123,34 @@ for (const { locale, messages, htmlLang } of locales) {
       }
     });
 
-    test('blog shows 2 posts and "see more" reveals 2 more', async ({ page }) => {
+    test("blog renders every post (no See more) and fades each one in on scroll", async ({ page }) => {
       await open(page, `/${locale}`);
-      const cards = page.locator("#blog h3");
-      const seeMore = page.locator("#blog").getByRole("button", { name: messages.Main.Blog.seeMore });
+      const blog = page.locator("#blog");
+      const cards = blog.locator("article");
+      await expect(blog.getByRole("button")).toHaveCount(0);
 
-      const initial = await cards.count();
-      expect(initial).toBeLessThanOrEqual(2);
-      test.skip(!(await seeMore.isVisible()), "dev.to returned 2 posts or fewer; nothing to expand");
+      const count = await cards.count();
+      test.skip(count === 0, "dev.to returned no posts");
+      await expect(blog.getByRole("link", { name: messages.Main.Blog.readMore })).toHaveCount(count);
+      await expect(blog.getByRole("link", { name: messages.Main.Blog.readMore }).first()).toHaveAttribute("target", "_blank");
 
-      await seeMore.click();
-      await expect(cards).not.toHaveCount(initial);
-      expect(await cards.count()).toBeLessThanOrEqual(initial + 2);
-      await expect(page.locator("#blog").getByRole("link", { name: messages.Main.Blog.readMore }).first()).toHaveAttribute(
-        "target",
-        "_blank",
-      );
+      // The last card starts below the fold, hidden; scrolling to it reveals it
+      const last = cards.last();
+      await expect(last).not.toHaveClass(/is-revealed/);
+      await last.scrollIntoViewIfNeeded();
+      await expect(last).toHaveClass(/is-revealed/);
+      await expect(last).toHaveCSS("opacity", "1");
     });
   });
 }
+
+test("downloads no other pages in the background (no link prefetching)", async ({ page }) => {
+  const prefetches: string[] = [];
+  page.on("request", (req) => req.url().includes("_rsc=") && prefetches.push(req.url()));
+  await open(page, "/en");
+  await page.waitForLoadState("networkidle");
+  expect(prefetches).toEqual([]);
+});
 
 test("language switcher toggles between English and Portuguese", async ({ page }) => {
   await open(page, "/en");
@@ -150,8 +159,9 @@ test("language switcher toggles between English and Portuguese", async ({ page }
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.locator("#about h2")).toHaveText(pt.Main.About.welcome);
 
-  // The flag image links to the other locale
-  await page.getByRole("link", { name: pt.Main.Home.flagImageAltText }).click();
+  await expect(page.getByRole("link", { name: "pt-BR" })).toHaveAttribute("aria-current", "page");
+
+  await page.getByRole("link", { name: "en-US" }).click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
   await expect(page.locator("#about h2")).toHaveText(en.Main.About.welcome);

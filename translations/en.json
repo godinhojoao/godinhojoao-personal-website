@@ -30,13 +30,15 @@
       "aboutMe": "I'm a Brazilian software developer, passionate about solving problems with code since the age of 16, born in 2003. As a good developer, I love challenges and am always seeking new knowledge, constantly learning something new and applying it to real projects. My main goal as a developer is to generate value for people, whether by cutting costs through automating repetitive tasks or creating new business opportunities by developing a complete application, from frontend to backend. In my leisure time, I enjoy exercising and discovering new music and restaurants.",
       "mySkills": "My skills",
       "education": "Education",
+      "certifications": "Certifications",
       "computerScience": "Bachelor's degree, Computer Science",
       "xiiAcademicJourney": "Submission Certificate - XII Academic Journey: Animal Roadkill Hotspots on BR-116",
       "informaticsTechnician": "Informatics Technician Integrated with High School",
       "inProgress": "In progress",
       "completed": "Completed",
       "photoAltText": "Photo of João Godinho, Software Developer",
-      "viewCertificate": "View Certificate"
+      "viewCertificate": "View Certificate",
+      "readUfpelArticle": "Read the UFPel article"
     },
     "Experiences": {
       "title": "Experiences",

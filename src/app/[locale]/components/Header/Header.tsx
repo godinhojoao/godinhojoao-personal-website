@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import "./Header.css";
 
 type HeaderProps = {
   translations: {
@@ -52,26 +53,19 @@ export const Header = ({ translations, locale }: HeaderProps) => {
   }, []);
 
   return (
-    <header className="fixed top-5 w-full" style={{ zIndex: 999 }}>
-      <nav
-        className="mx-auto py-3 px-3 rounded-full bg-[#02002670]"
-        style={{
-          backdropFilter: "blur(20px) saturate(1.7)",
-          boxShadow: "-1px 0px 14px 0px #004fff36",
-          width: "max-content",
-        }}
-      >
-        <ul className="flex items-center space-x-1 sm:space-x-4 justify-evenly w-full">
+    <header className="site-header">
+      <nav className="glass-nav">
+        <ul>
           {navLinks.map((link) => {
+            const isActive = activeLink === `/${link.path}`;
             return (
               <li key={link.path}>
+                {/* In-page anchors: prefetching would download this same page again (~90 KB) for nothing */}
                 <Link
                   href={`/${locale}/#${link.path}`}
-                  className={`hover:text-white py-2 px-2 sm:px-4 rounded-full transition-all duration-500 ${
-                    activeLink === `/${link.path}`
-                      ? "text-white bg-[#1244b1]"
-                      : "text-[#a9c2f7]"
-                  }`}
+                  prefetch={false}
+                  className={isActive ? "bg-[#1244b1]" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => setActiveLink(`/${link.path}`)}
                 >
                   {link.label}

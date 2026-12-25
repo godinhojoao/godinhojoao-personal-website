@@ -30,13 +30,15 @@
       "aboutMe": "Sou um desenvolvedor de software brasileiro, apaixonado por resolver problemas com código desde os 16 anos e nascido em 2003. Como bom desenvolvedor, adoro desafios e estou sempre em busca de novos conhecimentos, aprendendo algo novo constantemente e aplicando em projetos reais. Meu principal objetivo como desenvolvedor é gerar valor para as pessoas, seja cortando custos ao automatizar tarefas repetitivas ou criando novas oportunidades de negócio ao desenvolver uma aplicação completa, desde o frontend até o backend. Nos momentos de lazer, gosto de praticar esportes e de conhecer novas músicas e restaurantes.",
       "mySkills": "Minhas habilidades",
       "education": "Formação Acadêmica",
+      "certifications": "Certificações",
       "computerScience": "Bacharelado, Ciência da Computação",
       "xiiAcademicJourney": "Certificado de Submissão - XII Jornada Acadêmica: Hotspots de Atropelamento Animal na BR-116",
       "informaticsTechnician": "Técnico em Informática Integrado ao Ensino Médio",
       "inProgress": "Em andamento",
       "completed": "Concluído",
       "photoAltText": "Foto de João Godinho, Desenvolvedor de Software",
-      "viewCertificate": "Ver Certificado"
+      "viewCertificate": "Ver Certificado",
+      "readUfpelArticle": "Ler a matéria da UFPel"
     },
     "Experiences": {
       "title": "Experiências",

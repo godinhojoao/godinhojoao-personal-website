@@ -1,0 +1,33 @@
+.socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding: 12px 28px;
+  border-radius: 999px;
+}
+
+/* On the navy hero */
+.socials-light {
+  border: 1px solid rgba(169, 194, 247, 0.35);
+}
+
+/* On the light contact section */
+.socials-dark {
+  margin-top: 26px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(9, 26, 65, 0.12);
+}
+
+.socials a {
+  display: block;
+}
+
+.socials img {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.2s ease-out;
+}
+
+.socials a:hover img {
+  transform: scale(1.15);
+}

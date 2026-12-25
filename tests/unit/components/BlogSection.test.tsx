@@ -1,5 +1,4 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import BlogSection from "@/app/[locale]/components/PageSections/BlogSection/BlogSection";
 import { Card } from "@/app/[locale]/components/Card/Card";
@@ -25,28 +24,22 @@ describe("BlogSection", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Blog" })).toBeInTheDocument();
   });
 
-  it("shows 2 posts at a time and hides the button once everything is visible", async () => {
-    render(<BlogSection blogPosts={makePosts(5)} translations={en.Main.Blog} />);
-    expect(cardTitles()).toEqual(["Post 1", "Post 2"]);
-
-    await userEvent.click(screen.getByRole("button", { name: "See more" }));
-    expect(cardTitles()).toEqual(["Post 1", "Post 2", "Post 3", "Post 4"]);
-
-    await userEvent.click(screen.getByRole("button", { name: "See more" }));
-    expect(cardTitles()).toHaveLength(5);
+  it.each([0, 1, 2, 5, 30])("renders all %i posts at once, with no See more button", (n) => {
+    render(<BlogSection blogPosts={makePosts(n)} translations={en.Main.Blog} />);
+    expect(cardTitles()).toEqual(Array.from({ length: n }, (_, i) => `Post ${i + 1}`));
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
-  it.each([0, 1, 2])("does not render the button with %i posts", (n) => {
-    render(<BlogSection blogPosts={makePosts(n)} translations={en.Main.Blog} />);
-    expect(cardTitles()).toHaveLength(n);
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  it("fades every card in on scroll", () => {
+    const { container } = render(<BlogSection blogPosts={makePosts(3)} translations={en.Main.Blog} />);
+    const cards = container.querySelectorAll(".posts > article");
+    expect(cards).toHaveLength(3);
+    cards.forEach((card) => expect(card).toHaveClass("reveal"));
   });
 
   it("uses the translated labels", () => {
     render(<BlogSection blogPosts={makePosts(3)} translations={pt.Main.Blog} />);
-    expect(screen.getByRole("button", { name: "Ver mais" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /^Ler mais/ })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: /^Ler mais/ })).toHaveLength(3);
   });
 });
 

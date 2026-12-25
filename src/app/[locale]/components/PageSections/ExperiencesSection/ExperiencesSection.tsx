@@ -1,5 +1,7 @@
 import { ExperienceTimelineItem } from "../../../types/ExperienceTimelineItem";
+import { Blobs } from "../../Blobs/Blobs";
 import { TimelineItem } from "../../TimelineItem/TimelineItem";
+import "./ExperiencesSection.css";
 
 type ExperiencesSectionProps = {
   translations: {
@@ -12,17 +14,17 @@ export const ExperiencesSection = ({
   translations,
 }: ExperiencesSectionProps) => {
   return (
-    <section
-      id="experiences"
-      className="text-black lg:py-16 lg:px-20 md:py-12 md:px-6 py-9 px-6 bg-[#091a41] text-white"
-    >
-      <h2 className="text-3xl text-center font-semibold md:mb-6">
-        {translations.title}
-      </h2>
-      <div className="scroll-container">
-        {translations.timelineData.map((item) => (
-          <TimelineItem key={item.id} {...item} />
-        ))}
+    <section id="experiences" className="experiences">
+      <Blobs blobs={["experiences-blob-1", "experiences-blob-2"]} />
+
+      <div className="page-wrap">
+        <h2 className="section-title experiences-title reveal">{translations.title}</h2>
+        {/* Every card is fully expanded: this is what visitors come to read, so nothing hides behind a click */}
+        <div className="timeline">
+          {translations.timelineData.map((item) => (
+            <TimelineItem key={item.id} {...item} />
+          ))}
+        </div>
       </div>
     </section>
   );

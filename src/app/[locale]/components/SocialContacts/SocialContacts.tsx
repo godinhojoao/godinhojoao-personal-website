@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EMAIL_URL, SOCIAL_PROFILES } from "@/lib/site";
+import "./SocialContacts.css";
 
 type SocialContactsProps = {
+  /** Dark icons on a white pill (light sections); light icons on an outlined pill (navy hero) otherwise. */
   useDarkIcons?: boolean;
 };
 
@@ -16,18 +18,12 @@ export function SocialContacts({ useDarkIcons }: SocialContactsProps) {
   ];
 
   return (
-    <ul className="mt-10 bg-[] py-1 px-2 border border-white rounded-full flex justify-around items-center mx-auto w-80 shadow-md group">
+    <ul className={`socials socials-${variant}`}>
       {socialMediaLinks.map((link) => (
-        <li key={link.icon} className="animate-scale drop-shadow-on-hover">
+        <li key={link.icon}>
           {/* rel="me" tells crawlers these profiles belong to the owner of this site */}
           <Link href={link.url} target="_blank" rel={link.isProfile ? "me noopener noreferrer" : "noopener noreferrer"}>
-            <Image
-              src={`/icons/${link.icon}-${variant}-icon.svg`}
-              height={30}
-              width={30}
-              className="w-[2rem] h-[2rem] sm:w-[2.4rem] sm:h-[2.4rem] transition-transform transform hover:scale-110"
-              alt={link.alt}
-            />
+            <Image src={`/icons/${link.icon}-${variant}-icon.svg`} height={32} width={32} alt={link.alt} />
           </Link>
         </li>
       ))}

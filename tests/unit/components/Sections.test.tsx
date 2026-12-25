@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { EDUCATION } from "@/lib/site";
 import { AboutSection } from "@/app/[locale]/components/PageSections/AboutSection/AboutSection";
 import { ExperiencesSection } from "@/app/[locale]/components/PageSections/ExperiencesSection/ExperiencesSection";
 import { ContactSection } from "@/app/[locale]/components/PageSections/ContactSection/ContactSection";
@@ -18,17 +19,29 @@ describe.each([
     expect(screen.getByText(messages.Main.About.aboutMe)).toBeInTheDocument();
     const photo = screen.getByAltText(messages.Main.About.photoAltText);
     expect(photo).toHaveAttribute("width", "800");
-    expect(photo).toHaveAttribute("sizes", "(min-width: 1024px) 33vw, 50vw");
+    expect(photo).toHaveAttribute("sizes", "(max-width: 768px) 220px, 340px");
 
-    const educationList = screen.getByRole("heading", { name: messages.Main.About.education }).nextElementSibling as HTMLElement;
-    const educationLinks = within(educationList).getAllByRole("link");
-    expect(educationLinks).toHaveLength(5);
-    for (const link of educationLinks) {
+    const listUnder = (heading: string) => screen.getByRole("heading", { name: heading }).nextElementSibling as HTMLElement;
+    const educationList = listUnder(messages.Main.About.education);
+    const certificationList = listUnder(messages.Main.About.certifications);
+    expect(within(educationList).getAllByRole("link")).toHaveLength(6);
+    expect(within(certificationList).getAllByRole("link")).toHaveLength(2);
+    for (const link of [...within(educationList).getAllByRole("link"), ...within(certificationList).getAllByRole("link")]) {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     }
-    expect(within(educationList).getByText(new RegExp(messages.Main.About.inProgress))).toBeInTheDocument();
-    expect(within(educationList).getAllByRole("link", { name: messages.Main.About.viewCertificate })).toHaveLength(3);
+    // The degree comes first; the certifications are in their own list, JSNAD then AWS
+    expect(within(educationList).getAllByRole("listitem")[0]).toHaveTextContent(messages.Main.About.inProgress);
+    expect(within(educationList).getAllByRole("link", { name: messages.Main.About.viewCertificate })).toHaveLength(1);
+    // The academic journey item also links the Alerta Animal app (both stores) and UFPel's article about it
+    const hrefOf = (name: string) => within(educationList).getByRole("link", { name }).getAttribute("href");
+    expect(hrefOf("Google Play: Alerta Animal")).toBe(EDUCATION.alertaAnimal.googlePlay);
+    expect(hrefOf("App Store: Alerta Animal")).toBe(EDUCATION.alertaAnimal.appStore);
+    expect(hrefOf(messages.Main.About.readUfpelArticle)).toBe(EDUCATION.alertaAnimal.article);
+    expect(within(certificationList).getAllByRole("listitem").map((li) => li.firstChild?.textContent)).toEqual([
+      "JSNAD: OpenJS Node.js Application Developer",
+      "AWS Certified Cloud Practitioner",
+    ]);
 
     const skills = ["NestJS", "Node.js", "MongoDB", "PostgreSQL", "TypeScript", "GraphQL", "AWS", "React", "Angular", "Next.js", "Jest"];
     expect(skills.map((alt) => screen.getByAltText(alt).closest("a")?.getAttribute("target"))).toEqual(skills.map(() => "_blank"));
@@ -41,6 +54,12 @@ describe.each([
     expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(
       messages.Main.Experiences.timelineData.map((i) => i.title),
     );
+
+    // Every role is fully expanded: all of its text is on the page and there is no "See more" toggle
+    for (const { paragraphs } of messages.Main.Experiences.timelineData) {
+      for (const paragraph of paragraphs) expect(screen.getByText(paragraph.replace(/^-\s*/, ""))).toBeInTheDocument();
+    }
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
   it("ContactSection renders #contacts with dark social icons", () => {

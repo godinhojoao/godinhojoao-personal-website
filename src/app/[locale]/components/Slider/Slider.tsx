@@ -1,43 +1,41 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ImageType } from "@/app/[locale]/types/Image";
+import "./Slider.css";
 
 type SliderProps = {
   images: ImageType[];
 };
 
+/**
+ * Endless skills strip: the list is rendered twice and the track moves by exactly one copy (-50%).
+ * The second copy is hidden from screen readers and the tab order, so every skill is announced once.
+ */
 export const Slider = ({ images }: SliderProps) => {
-  return (
-    <div className="w-9/10 mx-auto h-full mt-6 relative overflow-hidden">
-      <div className="w-full h-full py-2 flex justify-between items-center animation-slider pause-animation-on-hover">
-        {images.map((image, index) => (
+  const renderTiles = (isCopy: boolean) => (
+    <ul className="marquee-group" aria-hidden={isCopy || undefined}>
+      {images.map((image) => (
+        <li key={image.url}>
           <Link
-            key={index}
             href={image.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="drop-shadow-on-hover"
+            className="skill"
+            tabIndex={isCopy ? -1 : undefined}
           >
-            <Image
-              src={image.src}
-              height={60}
-              width={60}
-              alt={image.alt}
-              className="w-[40px] h-[40px] sm:w-[60px] sm:h-[60px] group-hover:opacity-75 transition-opacity duration-300"
-              loading="lazy"
-            />
+            <Image src={image.src} height={50} width={72} alt={isCopy ? "" : image.alt} loading="lazy" />
           </Link>
-        ))}
-      </div>
+        </li>
+      ))}
+    </ul>
+  );
 
-      <div
-        className="absolute top-0 left-0 h-full w-1/4 bg-gradient-to-r from-white to-transparent"
-        style={{ pointerEvents: "none" }}
-      ></div>
-      <div
-        className="absolute top-0 right-0 h-full w-1/4 bg-gradient-to-l from-white to-transparent"
-        style={{ pointerEvents: "none" }}
-      ></div>
+  return (
+    <div className="marquee">
+      <div className="marquee-track">
+        {renderTiles(false)}
+        {renderTiles(true)}
+      </div>
     </div>
   );
 };

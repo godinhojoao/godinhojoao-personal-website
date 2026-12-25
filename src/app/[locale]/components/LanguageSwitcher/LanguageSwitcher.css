@@ -1,0 +1,36 @@
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 14px var(--mono);
+  color: var(--nav-text);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.lang-switch a:hover {
+  color: #fff;
+}
+
+.lang-switch a.is-current {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.lang-switch img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}

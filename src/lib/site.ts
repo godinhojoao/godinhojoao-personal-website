@@ -92,16 +92,17 @@ export const OTHER_EXPERTISE = [
   "Software architecture",
 ];
 
+// Most relevant first: the hands-on Node.js exam (main stack), then the foundational AWS one.
 export const CERTIFICATIONS = [
-  {
-    name: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    url: "https://www.credly.com/badges/b6b00431-de89-4002-8f95-3931e7aa35af/public_url",
-  },
   {
     name: "JSNAD: OpenJS Node.js Application Developer",
     issuer: "OpenJS Foundation",
     url: "https://www.credly.com/badges/6be9cd6f-30c3-424c-812a-bf95defcc630/public_url",
+  },
+  {
+    name: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    url: "https://www.credly.com/badges/b6b00431-de89-4002-8f95-3931e7aa35af/public_url",
   },
 ] as const;
 
@@ -113,6 +114,13 @@ export const EDUCATION = {
   },
   academicJourneyCertificate:
     "https://www.even3.com.br/documentos/imprimir?i=28971505.08978340.8607986.8.81456363814870389341898&cc=CC48F013-0789-4171-B501-8044D1E95B46",
+  // Alerta Animal, UFPel's wildlife roadkill app, linked under the academic journey item
+  alertaAnimal: {
+    googlePlay: "https://play.google.com/store/apps/details?id=br.com.alerta.animal.rs",
+    appStore: "https://apps.apple.com/app/alerta-animal/id6747390052",
+    article:
+      "https://ccs2.ufpel.edu.br/wp/2026/09/25/alerta-animal-aplicativo-desenvolvido-na-ufpel-contribui-para-a-reducao-de-acidentes-em-rodovias/",
+  },
 } as const;
 
 /** Replaces the `{YEARS_DEVELOPING}` / `{YEARS_DEVELOPING_PROFESSIONALLY}` placeholders used in the copy. */

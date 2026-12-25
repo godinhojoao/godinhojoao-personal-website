@@ -1,0 +1,48 @@
+.blog {
+  position: relative;
+  padding: 100px 0 96px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.blog-blob-1 {
+  width: 760px;
+  height: 560px;
+  right: -200px;
+  top: -160px;
+}
+
+.blog-title {
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+/* Grid rows stretch, so the two cards of a row share a height and their buttons line up at the bottom */
+.posts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+/*
+ * The two cards of a row scroll into view together: the right one fades in a beat later. Only the reveal
+ * (opacity, translate) is delayed; the hover lift (transform, box-shadow, border-color) stays instant.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 641px) {
+  .reveal-ready .posts > .post:nth-child(even) {
+    transition-delay: 0.12s, 0.12s, 0s, 0s, 0s;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog {
+    padding: 64px 0;
+  }
+}
+
+/* Two columns as long as the covers stay a readable size */
+@media (max-width: 640px) {
+  .posts {
+    grid-template-columns: 1fr;
+  }
+}

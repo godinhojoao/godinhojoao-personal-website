@@ -27,37 +27,42 @@ describe("HomeSection", () => {
   });
 
   it.each([
-    ["en", en, "en.png", "Flag of the United States"],
-    ["pt", pt, "pt.png", "Bandeira do Brasil"],
-  ])("shows the %s flag for %s translations", (_locale, messages, flagFile, alt) => {
+    ["en", en, "en-US"],
+    ["pt", pt, "pt-BR"],
+  ])("marks %s as the current language", (_locale, messages, label) => {
     render(<HomeSection translations={messages.Main.Home} />);
-    const flag = screen.getByAltText(alt);
-    expect(decodeURIComponent(flag.getAttribute("src")!)).toContain(`/images/${flagFile}`);
+    expect(screen.getByRole("link", { name: label })).toHaveAttribute("aria-current", "page");
+    expect(screen.getAllByRole("link").filter((a) => a.hasAttribute("aria-current"))).toHaveLength(1);
   });
 });
 
 describe("LanguageSwitcher", () => {
-  it("links to both locales; the flag toggles to the other one", () => {
-    const { rerender } = render(<LanguageSwitcher locale="en" flagImageAltText="flag" />);
-    expect(screen.getByRole("link", { name: "pt-BR" })).toHaveAttribute("href", "/pt");
-    expect(screen.getByRole("link", { name: "en-US" })).toHaveAttribute("href", "/en");
-    expect(screen.getByRole("link", { name: "flag" })).toHaveAttribute("href", "/pt");
-    expect(screen.getByRole("link", { name: "pt-BR" })).toHaveAttribute("hreflang", "pt-BR");
-    expect(screen.getByRole("link", { name: "en-US" })).toHaveAttribute("hreflang", "en-US");
-    expect(screen.getByRole("link", { name: "flag" })).toHaveAttribute("hreflang", "pt-BR");
-
-    rerender(<LanguageSwitcher locale="pt" flagImageAltText="flag" />);
-    expect(screen.getByRole("link", { name: "flag" })).toHaveAttribute("href", "/en");
+  it("links to both locales with hreflang and a decorative flag", () => {
+    render(<LanguageSwitcher locale="en" />);
+    for (const [label, href, flag] of [
+      ["en-US", "/en", "en.png"],
+      ["pt-BR", "/pt", "pt.png"],
+    ]) {
+      const link = screen.getByRole("link", { name: label });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("hreflang", label);
+      // The label names the language, so the flag image is decorative
+      const img = link.querySelector("img")!;
+      expect(img).toHaveAttribute("alt", "");
+      expect(decodeURIComponent(img.getAttribute("src")!)).toContain(`/images/${flag}`);
+    }
   });
 
-  it("highlights the active locale label with a gradient", () => {
-    const { rerender } = render(<LanguageSwitcher locale="en" flagImageAltText="flag" />);
-    expect(screen.getByRole("link", { name: "en-US" })).toHaveClass("bg-clip-text");
-    expect(screen.getByRole("link", { name: "pt-BR" })).not.toHaveClass("bg-clip-text");
+  it("highlights only the current locale", () => {
+    const { rerender } = render(<LanguageSwitcher locale="en" />);
+    expect(screen.getByRole("link", { name: "en-US" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "en-US" })).toHaveClass("is-current");
+    expect(screen.getByRole("link", { name: "pt-BR" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "pt-BR" })).not.toHaveClass("is-current");
 
-    rerender(<LanguageSwitcher locale="pt" flagImageAltText="flag" />);
-    expect(screen.getByRole("link", { name: "pt-BR" })).toHaveClass("bg-clip-text");
-    expect(screen.getByRole("link", { name: "en-US" })).not.toHaveClass("bg-clip-text");
+    rerender(<LanguageSwitcher locale="pt" />);
+    expect(screen.getByRole("link", { name: "pt-BR" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "en-US" })).not.toHaveAttribute("aria-current");
   });
 });
 

@@ -20,6 +20,11 @@ import {
 
 import "./globals.css";
 
+// Prerender /en and /pt at build time (see `revalidate` in page.tsx). Other values still reach the layout and redirect.
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
 export const viewport: Viewport = {
   themeColor: THEME_COLOR,
   colorScheme: "light",

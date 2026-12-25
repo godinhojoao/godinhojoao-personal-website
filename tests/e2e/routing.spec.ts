@@ -32,6 +32,15 @@ test.describe("routing", () => {
       expect(res.status()).toBe(200);
       expect(res.headers()["content-type"]).toContain("text/html");
     });
+
+    // Fast first load on slow connections (see page.tsx and next.config.js)
+    test(`/${locale} is prerendered, refreshed every 30s, with its CSS inside the HTML`, async ({ request }) => {
+      const res = await request.get(`/${locale}`);
+      expect(res.headers()["cache-control"]).toContain("s-maxage=30");
+      const html = await res.text();
+      expect(html).toContain("<style");
+      expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
+    });
   }
 });
 

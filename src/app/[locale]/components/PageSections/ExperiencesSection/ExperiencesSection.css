@@ -1,0 +1,61 @@
+.experiences {
+  position: relative;
+  padding: 104px 0 110px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.experiences-blob-1 {
+  width: 700px;
+  height: 700px;
+  left: -300px;
+  top: 20%;
+}
+.experiences-blob-2 {
+  width: 600px;
+  height: 600px;
+  right: -260px;
+  top: 60%;
+}
+
+.experiences-title {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+/*
+ * One line down the middle (desktop) or the left edge (mobile). The cards and their dots are positioned from
+ * these variables, so every dot sits exactly on the line (see TimelineItem.css).
+ */
+.timeline {
+  --line-width: 3px;
+  --card-gap: 44px; /* between the line's center and the nearest card edge */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--line-width);
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(#fff, rgba(255, 255, 255, 0.25));
+}
+
+@media (max-width: 768px) {
+  .experiences {
+    padding: 64px 0;
+  }
+  .timeline {
+    --card-gap: 20.5px; /* line center (7.5px) to card (28px) */
+  }
+  .timeline::before {
+    left: 6px;
+    transform: none;
+  }
+}

@@ -1,0 +1,87 @@
+/* Padding + negative margin give the hover lift/shadow room without changing the layout */
+.marquee {
+  width: 100%;
+  min-width: 0;
+  margin: -10px 0;
+  padding: 10px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Same gap after the last tile as between tiles, so the two copies join seamlessly */
+.marquee-group {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 116px;
+  height: 88px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(9, 26, 65, 0.06);
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+.skill:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 79, 255, 0.18);
+}
+.skill img {
+  width: 72px;
+  height: 50px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .skill {
+    width: 92px;
+    height: 72px;
+  }
+  .skill img {
+    width: 58px;
+    height: 40px;
+  }
+}
+
+/* No motion: show every skill at once instead of a stopped strip */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    width: auto;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .marquee-group[aria-hidden] {
+    display: none;
+  }
+}

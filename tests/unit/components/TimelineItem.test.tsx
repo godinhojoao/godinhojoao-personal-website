@@ -29,23 +29,29 @@ describe("TimelineItem", () => {
 
   it('turns paragraphs starting with "-" into bullets and strips the dash', () => {
     const { container } = render(<TimelineItem {...item} />);
-    const paragraphs = Array.from(container.querySelectorAll("p.leading-snug"));
 
-    expect(paragraphs.map((p) => p.textContent)).toEqual(["Intro paragraph.", "•First bullet", "•Second bullet"]);
-    expect(paragraphs[0].querySelector("span")).toBeNull();
-    // every paragraph except the last one gets bottom margin
-    expect(paragraphs.map((p) => p.classList.contains("mb-2"))).toEqual([true, true, false]);
+    expect(Array.from(container.querySelectorAll(".role-text"), (p) => p.textContent)).toEqual(["Intro paragraph."]);
+    expect(container.querySelectorAll("ul")).toHaveLength(1);
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["First bullet", "Second bullet"]);
+  });
+
+  it("keeps the original order when text and bullets alternate", () => {
+    const { container } = render(<TimelineItem {...item} paragraphs={["Intro", "- a", "-b", "Middle", "- c"]} />);
+    const blocks = Array.from(container.querySelectorAll(".role-text, .role-bullets"), (el) =>
+      el.tagName === "UL" ? Array.from(el.children, (li) => li.textContent) : el.textContent,
+    );
+    expect(blocks).toEqual(["Intro", ["a", "b"], "Middle", ["c"]]);
   });
 
   it.each([
-    ["left-timeline", "items-start", "flex-row-left-timeline"],
-    ["right-timeline", "items-end", "flex-row-right-timeline"],
-  ])("%s uses %s / %s and left-aligned text", (order, itemsClass, rowClass) => {
-    const { container } = render(<TimelineItem {...item} order={order} />);
-    expect(container.firstElementChild).toHaveClass(itemsClass);
-    expect(container.querySelector(`.${rowClass}`)).toBeInTheDocument();
+    ["left-timeline", "role-left"],
+    ["right-timeline", "role-right"],
+  ])("%s puts the card on that side of the line, with left-aligned text", (order, sideClass) => {
+    render(<TimelineItem {...item} order={order} />);
+    const card = screen.getByRole("article");
+    expect(card).toHaveClass("role", sideClass);
     // Both sides read left-to-right, so the company link and the bullets line up with the title
     expect(screen.getByRole("heading", { level: 3 }).parentElement).toHaveClass("text-left");
-    expect(container.querySelector(".text-right")).toBeNull();
+    expect(card.querySelector(".text-right")).toBeNull();
   });
 });

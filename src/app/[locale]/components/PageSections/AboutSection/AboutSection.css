@@ -1,0 +1,107 @@
+.about {
+  padding: 110px 0 40px;
+  background: var(--paper);
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* Hexagon photo with a soft blue glow behind it */
+.about-photo {
+  position: relative;
+}
+.about-photo::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4%;
+  background: radial-gradient(circle, rgba(0, 79, 255, 0.35), transparent 70%);
+  filter: blur(30px);
+}
+.about-photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 10;
+  object-fit: cover;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.about-title {
+  margin-bottom: 18px;
+  color: var(--blue);
+}
+
+.about-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #3b4763;
+}
+
+.about-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  padding: 56px 0 104px;
+}
+
+.about-label {
+  margin-bottom: 22px;
+  font: 800 18px var(--mono);
+  color: var(--blue);
+}
+
+/* One item under the other, with bullets, like the original site (owner's preference, 2026-12-25) */
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.education li {
+  font-size: 15px;
+  line-height: 1.6; /* 24px lines: the links are 24px tall touch targets (WCAG 2.2) */
+  color: var(--ink);
+}
+.education li::marker {
+  color: var(--blue);
+}
+.education-title {
+  display: block;
+  font-weight: 700;
+}
+/* Links under an item's title, side by side, wrapping on narrow screens */
+.education-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin-top: 4px;
+}
+.education a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.education a:hover {
+  color: var(--blue-hover);
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding-top: 64px;
+  }
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-items: center;
+  }
+  .about-photo {
+    width: 220px;
+  }
+}
