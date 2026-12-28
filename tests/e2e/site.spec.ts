@@ -152,6 +152,49 @@ test("downloads no other pages in the background (no link prefetching)", async (
   expect(prefetches).toEqual([]);
 });
 
+// The pampa drawings (2026-12-28). The owner's prototype wasn't fully responsive: on wide screens the landscape was
+// cropped at the top (the umbu lost its canopy) and on phones the Southern Cross fell outside the sky.
+test.describe("pampa drawings fit every screen", () => {
+  for (const width of [320, 390, 768, 1024, 1280, 1440, 1920, 2560]) {
+    test(`at ${width}px: umbu whole and on screen, Southern Cross clear of the menu and heading, no overflow`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name === "mobile", "widths are set explicitly");
+      await page.setViewportSize({ width, height: width < 768 ? 800 : 900 });
+      for (const locale of ["en", "pt"]) {
+        await open(page, `/${locale}`);
+        const geometry = await page.evaluate(() => {
+          const box = (el: Element) => el.getBoundingClientRect();
+          const overlaps = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+          const scene = box(document.querySelector(".hero-scene")!);
+          // The hero's main umbu is the largest one
+          const umbu = [...document.querySelectorAll(".hero-scene .pampa-umbu")].map(box).sort((a, b) => b.width - a.width)[0];
+          const cross = box(document.querySelector(".southern-cross")!);
+          const heading = document.createRange();
+          heading.selectNodeContents(document.querySelector("h1")!);
+          const main = document.querySelector("main")!;
+          return {
+            overflow: document.documentElement.scrollWidth - window.innerWidth,
+            // <main> has overflow-x: hidden, so anything poking out of it makes it a nested scroller (once: a 1px
+            // overlap at the end of the blog, which also made axe skip the hero and fail the menu's contrast)
+            mainScrolls: main.scrollHeight > main.clientHeight,
+            umbuCutAtTop: umbu.top < scene.top - 0.5,
+            umbuOffScreen: umbu.left < 0 || umbu.right > window.innerWidth,
+            crossOverMenu: overlaps(cross, box(document.querySelector(".glass-nav")!)),
+            crossOverHeading: [...heading.getClientRects()].some((line) => overlaps(line, cross)),
+          };
+        });
+        expect(geometry, locale).toEqual({
+          overflow: 0,
+          mainScrolls: false,
+          umbuCutAtTop: false,
+          umbuOffScreen: false,
+          crossOverMenu: false,
+          crossOverHeading: false,
+        });
+      }
+    });
+  }
+});
+
 test("404 page shows the logo, fits the first screen and leads back home", async ({ page }) => {
   await page.goto("/en2");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");

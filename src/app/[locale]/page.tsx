@@ -5,6 +5,7 @@ import { ExperiencesSection } from "./components/PageSections/ExperiencesSection
 import { ContactSection } from "./components/PageSections/ContactSection/ContactSection";
 import BlogSection from "./components/PageSections/BlogSection/BlogSection";
 import { RevealOnScroll } from "./components/RevealOnScroll/RevealOnScroll";
+import { PampaDefs } from "./components/Pampa/Pampa";
 import { fetchStaticData } from "./fetchStaticData";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/site";
 import { buildStructuredData, serializeJsonLd } from "@/lib/structuredData";
@@ -27,6 +28,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         // serializeJsonLd escapes "<" so data can never close the <script> tag (Next.js JSON-LD docs).
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildStructuredData(locale, translations)) }}
       />
+
+      {/* Shapes reused by every pampa drawing on the page (grass, umbu, stars) */}
+      <PampaDefs />
 
       <HomeSection translations={translations.Main.Home} />
 

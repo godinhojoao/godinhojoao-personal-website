@@ -1,10 +1,15 @@
 .hero {
   position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   min-height: 92vh;
-  padding: 120px 0 90px;
-  background: var(--navy);
+  padding-top: 120px;
+  /*
+   * Navy, except the last 2px: the light front hill covers them, and a navy edge there would show as a hairline
+   * under the hill at fractional positions. (Not a -1px overlap: content overflowing <main>, which has
+   * overflow-x: hidden, makes it a 1px scroll container, and axe then skips the hero behind the menu.)
+   */
+  background: linear-gradient(var(--navy) calc(100% - 2px), var(--paper) calc(100% - 2px));
   color: #fff;
   text-align: center;
 }
@@ -20,6 +25,25 @@
   height: 480px;
   right: calc(50% - 640px);
   bottom: -180px;
+}
+
+/* The content fills the space above the landscape, centered in it */
+.hero > .page-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/*
+ * The pampa at the bottom (HeroScene). Height grows with the width up to 300px; the drawing is 3200 units wide and
+ * sliced from the middle, so it is never cut at the top (see src/lib/pampa.ts).
+ */
+.hero-scene {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  height: clamp(150px, 19vw, 300px);
+  margin-top: 40px;
 }
 
 .hero-content {
@@ -50,6 +74,9 @@
 @media (max-width: 768px) {
   .hero {
     min-height: auto;
-    padding: 96px 0 64px;
+    padding-top: 96px;
+  }
+  .hero-scene {
+    margin-top: 32px;
   }
 }

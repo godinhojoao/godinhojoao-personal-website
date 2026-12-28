@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { logo } from "@/lib/logo";
 import { SocialContacts } from "../../SocialContacts/SocialContacts";
+import { ContactsVignette } from "../../Pampa/Pampa";
 import "./ContactSection.css";
 
 type ContactSectionProps = {
@@ -19,6 +20,7 @@ export function ContactSection({ translations }: ContactSectionProps) {
         <p className="contacts-text">{translations.contactMe}</p>
 
         <SocialContacts useDarkIcons={true} />
+        <ContactsVignette />
       </div>
     </section>
   );

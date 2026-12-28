@@ -1,5 +1,6 @@
 import { ExperienceTimelineItem } from "../../../types/ExperienceTimelineItem";
 import { Blobs } from "../../Blobs/Blobs";
+import { HillEdge, StarField } from "../../Pampa/Pampa";
 import { TimelineItem } from "../../TimelineItem/TimelineItem";
 import "./ExperiencesSection.css";
 
@@ -15,7 +16,9 @@ export const ExperiencesSection = ({
 }: ExperiencesSectionProps) => {
   return (
     <section id="experiences" className="experiences">
+      <HillEdge variant="experiences" />
       <Blobs blobs={["experiences-blob-1", "experiences-blob-2"]} />
+      <StarField />
 
       <div className="page-wrap">
         <h2 className="section-title experiences-title reveal">{translations.title}</h2>

@@ -1,0 +1,145 @@
+/* The pampa drawings (Pampa.tsx). Placement inside each section lives in that section's CSS. */
+
+.pampa-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.pampa-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Star field filling a navy section, behind its content (the content's .page-wrap has z-index 1) */
+.pampa-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Hero sky: the stars fade out toward the hills */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-stars {
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 88%);
+  mask-image: linear-gradient(#000 45%, transparent 88%);
+}
+
+/*
+ * Southern Cross: top right, never touching the menu or the heading (e2e checks it at 320–2560px). From 1280px the
+ * heading's lines end far from the corner. Below that they reach it, so the cross gets smaller and stays above the
+ * heading: it ends at 116px, and the hero's top padding keeps the heading below 120px (96px on phones).
+ */
+.southern-cross {
+  position: absolute;
+  top: clamp(78px, 11vh, 120px);
+  right: max(24px, calc(50% - 600px));
+  width: 58px;
+  height: 66px;
+}
+@media (max-width: 1279px) {
+  .southern-cross {
+    top: 70px;
+    right: 20px;
+    width: 40px;
+    height: 46px;
+  }
+}
+@media (max-width: 768px) {
+  .southern-cross {
+    top: 54px;
+    right: 14px;
+    width: 32px;
+    height: 37px;
+  }
+}
+
+/* Light → navy hills, sitting on top of the navy section and overlapping it by 1px so no seam shows */
+.pampa-edge {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: clamp(56px, 7vw, 100px);
+  pointer-events: none;
+}
+
+.contacts-vignette {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: 96px;
+  margin: 48px auto 0;
+}
+@media (max-width: 768px) {
+  .contacts-vignette {
+    height: 80px;
+    margin-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Stars twinkle, each group on its own beat. Only a 50% keyframe: 0%/100% keep the element's own opacity. */
+  .pampa-twinkle {
+    animation: pampa-twinkle 4s ease-in-out infinite;
+  }
+  .pampa-t1 {
+    animation-delay: -1.4s;
+    animation-duration: 5s;
+  }
+  .pampa-t2 {
+    animation-delay: -2.8s;
+    animation-duration: 6s;
+  }
+
+  /*
+   * Grass leaning in the wind (the minuano): each tuft pivots on its base, on one of three beats. The tuft shapes
+   * have their base at (0, 0) and the <use> has no x/y (its <g> places it), so 50% 100% of its box is the base.
+   */
+  .pampa-grass use {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: pampa-sway 5s ease-in-out infinite alternate;
+  }
+  .pampa-grass > g:nth-child(3n + 1) > use {
+    animation-duration: 6.2s;
+    animation-delay: -2.1s;
+  }
+  .pampa-grass > g:nth-child(3n + 2) > use {
+    animation-duration: 4.3s;
+    animation-delay: -3.4s;
+  }
+}
+
+/* Off screen (usePausedOffscreen in Pampa.tsx): no per-frame work for drawings nobody sees */
+.pampa-paused *,
+.pampa-paused *::before {
+  animation-play-state: paused !important;
+}
+
+@keyframes pampa-twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes pampa-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}

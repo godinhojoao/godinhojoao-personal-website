@@ -3,7 +3,7 @@
   --border: 1px;
   --pad-y: 24px;
   --date-line: 22px;
-  --dot: 14px;
+  --dot: 23px; /* odd, like the 3px line, so both share the same center pixel */
   position: relative;
   width: calc(50% - var(--card-gap));
   padding: var(--pad-y) 28px;
@@ -26,24 +26,44 @@
   align-self: flex-end;
 }
 
-/* Dot on the line, centered on the date. Offsets are measured from the padding box, hence the extra border width. */
+/*
+ * Dot on the line, centered on the date: a four-point star (::after) over a soft blue halo (::before), the pampa
+ * night sky. Offsets are measured from the padding box, hence the extra border width.
+ */
+.role::before,
 .role::after {
   content: "";
   position: absolute;
   top: calc(var(--pad-y) + (var(--date-line) - var(--dot)) / 2);
   width: var(--dot);
   height: var(--dot);
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 5px rgba(0, 79, 255, 0.25);
 }
+.role::before {
+  border-radius: 50%;
+  background: rgba(110, 155, 255, 0.3);
+  scale: 1.35;
+}
+.role::after {
+  background: #fff;
+  /* Prefixed first: in the other order the CSS minifier keeps only the -webkit- one */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-12C1-3 3-1 12 0C3 1 1 3 0 12C-1 3-3 1-12 0C-3-1-1-3 0-12Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-12C1-3 3-1 12 0C3 1 1 3 0 12C-1 3-3 1-12 0C-3-1-1-3 0-12Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.role-left::before,
 .role-left::after {
   left: calc(100% + var(--border) + var(--card-gap));
   translate: -50% 0;
 }
+.role-right::before,
 .role-right::after {
   right: calc(100% + var(--border) + var(--card-gap));
   translate: 50% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The halo twinkles like the hero's stars (keyframes in Pampa.css) */
+  .role::before {
+    animation: pampa-twinkle 4s ease-in-out infinite;
+  }
 }
 
 .role-date {
@@ -110,7 +130,7 @@
 @media (max-width: 768px) {
   .role {
     --pad-y: 20px;
-    --dot: 13px; /* odd, like the 3px line, so both share the same center pixel */
+    --dot: 19px;
     width: calc(100% - 7.5px - var(--card-gap));
     padding: var(--pad-y) 18px; /* a bit more room for the text on phones */
   }
@@ -125,7 +145,9 @@
   .role-right {
     align-self: flex-end;
   }
+  .role-left::before,
   .role-left::after,
+  .role-right::before,
   .role-right::after {
     left: auto;
     right: calc(100% + var(--border) + var(--card-gap));

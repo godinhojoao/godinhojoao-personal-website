@@ -1,7 +1,8 @@
+/* Navy except the last 2px, under the horizon's light hill: no hairline above the footer (same as .hero) */
 .blog {
   position: relative;
-  padding: 100px 0 96px;
-  background: var(--navy);
+  padding: 100px 0 0;
+  background: linear-gradient(var(--navy) calc(100% - 2px), var(--paper) calc(100% - 2px));
   color: #fff;
 }
 
@@ -10,6 +11,14 @@
   height: 560px;
   right: -200px;
   top: -160px;
+}
+
+/* The night ends on the footer's light hill (BlogHorizon); same slicing as the hero landscape */
+.blog-horizon {
+  position: relative;
+  z-index: 1;
+  height: clamp(110px, 10vw, 160px);
+  margin-top: 96px;
 }
 
 .blog-title {
@@ -36,7 +45,10 @@
 
 @media (max-width: 768px) {
   .blog {
-    padding: 64px 0;
+    padding: 64px 0 0;
+  }
+  .blog-horizon {
+    margin-top: 64px;
   }
 }
 

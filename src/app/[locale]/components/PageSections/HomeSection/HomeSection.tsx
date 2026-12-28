@@ -1,4 +1,5 @@
 import { Blobs } from "../../Blobs/Blobs";
+import { HeroScene, HeroSky } from "../../Pampa/Pampa";
 import { LanguageSwitcher } from "../../LanguageSwitcher/LanguageSwitcher";
 import { SocialContacts } from "../../SocialContacts/SocialContacts";
 import { fillYears } from "@/lib/site";
@@ -17,6 +18,7 @@ export const HomeSection = ({ translations }: HomeSectionProps) => {
   return (
     <section id="home" className="hero">
       <Blobs blobs={["hero-blob-1", "hero-blob-2"]} />
+      <HeroSky />
 
       <div className="page-wrap">
         <div className="hero-content enter">
@@ -40,6 +42,9 @@ export const HomeSection = ({ translations }: HomeSectionProps) => {
           />
         </div>
       </div>
+
+      {/* The pampa at night; its front hill is the About section's background, so the hero ends on a rolling horizon */}
+      <HeroScene />
     </section>
   );
 };
