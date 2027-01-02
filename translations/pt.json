@@ -60,7 +60,8 @@
             "- Custos: refatorações que reduziram custos de nuvem e de serviços de terceiros, uma delas em mais de 99%.",
             "- Automação: relatórios de engenharia de campo gerados e enviados por e-mail automaticamente, em lote, para que os engenheiros não precisem mais formatá-los à mão, além de relatórios agendados de gestão de riscos e um relatório de IA com gráficos e insights.",
             "- Refatorações e migrações: refatorei funcionalidades centrais e código legado, migrei boa parte dos dados de SQL para MongoDB e o banco de dados de uma VM para o MongoDB Atlas (backups automáticos, alta disponibilidade), e adicionei cache com Redis, feature flags, logs de auditoria e monitoramento de performance.",
-            "- CI/CD e testes: pipelines na Azure DevOps para builds, releases automatizados e rollbacks fáceis, ~1.500 testes automatizados no serviço de IA e testes com Jest em toda a plataforma."
+            "- CI/CD e testes: pipelines na Azure DevOps para builds, releases automatizados e rollbacks fáceis, ~1.500 testes automatizados no serviço de IA e testes com Jest em toda a plataforma.",
+            "- Stack: Node.js, TypeScript, NestJS, React, Python, PostgreSQL com pgvector, MongoDB, Redis, Terraform, AWS e Azure."
           ],
           "order": "left-timeline"
         },

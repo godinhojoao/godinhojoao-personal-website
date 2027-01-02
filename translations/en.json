@@ -60,7 +60,8 @@
             "- Cost: refactors that cut cloud and third-party costs, one of them by over 99%.",
             "- Automation: field engineering reports generated and emailed automatically, in batches, so engineers no longer format them by hand, plus scheduled risk-management reports and an AI report with charts and insights.",
             "- Refactors and migrations: refactored core features and legacy code, moved a large part of the data from SQL to MongoDB and the database from a VM to MongoDB Atlas (automatic backups, high availability), and added Redis caching, feature flags, audit logs and performance monitoring.",
-            "- CI/CD and tests: Azure DevOps pipelines for automated builds, releases and easy rollbacks, ~1,500 automated tests in the AI service, and Jest tests across the platform."
+            "- CI/CD and tests: Azure DevOps pipelines for automated builds, releases and easy rollbacks, ~1,500 automated tests in the AI service, and Jest tests across the platform.",
+            "- Stack: Node.js, TypeScript, NestJS, React, Python, PostgreSQL with pgvector, MongoDB, Redis, Terraform, AWS and Azure."
           ],
           "order": "left-timeline"
         },
