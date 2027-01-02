@@ -22,7 +22,7 @@
     "Home": {
       "hello": "Olá! Eu sou o ",
       "softwareDeveloper": "Desenvolvedor de Software",
-      "yearsDeveloping": "Programando há {YEARS_DEVELOPING} anos, {YEARS_DEVELOPING_PROFESSIONALLY} deles profissionalmente, hoje com foco em IA aplicada. Atuo em todo o stack, do frontend ao backend, integrando IA e LLMs em produtos reais: assistentes RAG e testes automatizados de qualidade de LLMs. Também projeto e configuro infraestrutura em nuvem na AWS e na Azure, incluindo infraestrutura como código com Terraform. Alguns resultados: um assistente de IA em produção para um cliente enterprise e integrado a várias aplicações, ambientes em nuvem criados em 15 minutos em vez de horas e uma refatoração que reduziu o custo de um serviço em mais de 99%.",
+      "yearsDeveloping": "Programando há {YEARS_DEVELOPING} anos, {YEARS_DEVELOPING_PROFESSIONALLY} deles profissionalmente, hoje com foco em IA aplicada. Atuo em todo o stack, do frontend ao backend, integrando IA e LLMs em produtos reais: assistentes RAG e testes automatizados de qualidade de LLMs. Também projeto e configuro infraestrutura em nuvem na AWS e na Azure, incluindo infraestrutura como código com Terraform. Alguns resultados: um assistente de IA em produção em ambiente enterprise e integrado a várias aplicações, ambientes em nuvem criados em 15 minutos em vez de horas e uma refatoração que reduziu o custo de um serviço em mais de 99%.",
       "flagImageAltText": "Bandeira do Brasil"
     },
     "About": {
@@ -51,7 +51,7 @@
           "companyName": "PMC Group One",
           "titleHref": "https://www.pmcgroupone.com/",
           "paragraphs": [
-            "- Assistente de IA (RAG): construído do zero e multi-tenant. Os usuários perguntam em linguagem natural e recebem respostas a partir de dados operacionais em tempo real (consultas traduzidas para SQL) ou de documentos enviados (busca semântica), com streaming em tempo real, voz e limitadas ao que cada usuário pode ver. Em produção para um cliente enterprise.",
+            "- Assistente de IA (RAG): construído do zero e multi-tenant. Os usuários perguntam em linguagem natural e recebem respostas a partir de dados operacionais em tempo real (consultas traduzidas para SQL) ou de documentos enviados (busca semântica), com streaming em tempo real, voz e limitadas ao que cada usuário pode ver. Em produção em ambiente enterprise.",
             "- Integração de LLMs: integrei o assistente a várias aplicações (aplicações web, APIs e um app iOS) com chaves por aplicação, troca segura de tokens e uma sincronização de dados em segundo plano com novas tentativas.",
             "- Avaliação de LLMs (evals): um benchmark automatizado que testa a qualidade do LLM e do RAG, com notas dadas por um LLM juiz às cegas em precisão, relevância, completude e clareza, além de latência, taxa de erros e um veredito de release READY / NOT READY.",
             "- Infraestrutura como código: Terraform na Azure e na AWS para 10 ambientes. Um novo ambiente de cliente passou de horas de configuração manual para cerca de 15 minutos, o que possibilitou o onboarding de um cliente enterprise em vários produtos.",

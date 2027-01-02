@@ -22,7 +22,7 @@
     "Home": {
       "hello": "Hello! I'm ",
       "softwareDeveloper": "Software Developer",
-      "yearsDeveloping": "Coding for {YEARS_DEVELOPING} years, {YEARS_DEVELOPING_PROFESSIONALLY} of them professionally, now focused on applied AI. I work across the whole stack, from frontend to backend, integrating AI and LLMs into real products: RAG assistants and automated tests for LLM quality. I also architect and set up cloud infrastructure on AWS and Azure, including infrastructure as code with Terraform. Some results: an AI assistant in production for an enterprise client and integrated across multiple apps, cloud environments created in 15 minutes instead of hours, and a refactor that cut a service's cost by over 99%.",
+      "yearsDeveloping": "Coding for {YEARS_DEVELOPING} years, {YEARS_DEVELOPING_PROFESSIONALLY} of them professionally, now focused on applied AI. I work across the whole stack, from frontend to backend, integrating AI and LLMs into real products: RAG assistants and automated tests for LLM quality. I also architect and set up cloud infrastructure on AWS and Azure, including infrastructure as code with Terraform. Some results: an AI assistant in production in an enterprise environment and integrated across multiple apps, cloud environments created in 15 minutes instead of hours, and a refactor that cut a service's cost by over 99%.",
       "flagImageAltText": "Flag of the United States"
     },
     "About": {
@@ -51,7 +51,7 @@
           "companyName": "PMC Group One",
           "titleHref": "https://www.pmcgroupone.com/",
           "paragraphs": [
-            "- AI assistant (RAG): built from scratch and multi-tenant. Users ask in plain English and get answers from live operational data (translated into SQL) or uploaded documents (semantic search), streamed in real time, with voice, and limited to what each user may see. In production for an enterprise client.",
+            "- AI assistant (RAG): built from scratch and multi-tenant. Users ask in plain English and get answers from live operational data (translated into SQL) or uploaded documents (semantic search), streamed in real time, with voice, and limited to what each user may see. In production in an enterprise environment.",
             "- LLM integration: integrated the assistant across multiple apps (web apps, APIs and an iOS app) with per-app keys, secure token hand-off and a background data sync with retries.",
             "- LLM evals: an automated benchmark that tests LLM and RAG quality, scored by a blind LLM judge on accuracy, relevance, completeness and clarity, with latency, error rates and a READY / NOT READY release verdict.",
             "- Infrastructure as code: Terraform on Azure and AWS for 10 environments. A new client environment went from hours of manual setup to about 15 minutes, which made it possible to onboard an enterprise client across multiple products.",
