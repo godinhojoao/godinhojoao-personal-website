@@ -22,12 +22,12 @@
     "Home": {
       "hello": "Olá! Eu sou o ",
       "softwareDeveloper": "Desenvolvedor de Software",
-      "yearsDeveloping": "Desenvolvedor Web apaixonado por resolver problemas com código há mais de {YEARS_DEVELOPING} anos, sendo {YEARS_DEVELOPING_PROFESSIONALLY} deles profissionalmente. Atuo em todo o espectro do desenvolvimento, do frontend ao backend, além de automatizar relatórios e tarefas repetitivas com scripts. Minha missão é solucionar problemas por meio do software.",
+      "yearsDeveloping": "Programando há {YEARS_DEVELOPING} anos, {YEARS_DEVELOPING_PROFESSIONALLY} deles profissionalmente, hoje com foco em IA aplicada. Atuo em todo o stack, do frontend ao backend, integrando IA e LLMs em produtos reais: assistentes RAG e testes automatizados de qualidade de LLMs. Também projeto e configuro infraestrutura em nuvem na AWS e na Azure, incluindo infraestrutura como código com Terraform. Alguns resultados: um assistente de IA em produção para um cliente enterprise e integrado a várias aplicações, ambientes em nuvem criados em 15 minutos em vez de horas e uma refatoração que reduziu o custo de um serviço em mais de 99%.",
       "flagImageAltText": "Bandeira do Brasil"
     },
     "About": {
       "welcome": "Olá! Bem vindo ao meu site.",
-      "aboutMe": "Sou um desenvolvedor de software brasileiro, apaixonado por resolver problemas com código desde os 16 anos e nascido em 2003. Como bom desenvolvedor, adoro desafios e estou sempre em busca de novos conhecimentos, aprendendo algo novo constantemente e aplicando em projetos reais. Meu principal objetivo como desenvolvedor é gerar valor para as pessoas, seja cortando custos ao automatizar tarefas repetitivas ou criando novas oportunidades de negócio ao desenvolver uma aplicação completa, desde o frontend até o backend. Nos momentos de lazer, gosto de praticar esportes e de conhecer novas músicas e restaurantes.",
+      "aboutMe": "Sou de Bagé, Rio Grande do Sul, Brasil. Nasci em 2003 e programo desde os 16 anos. Comecei a carreira como estagiário na Field Control, onde fui promovido a tech lead, e desde 2023 trabalho remotamente para uma empresa dos Estados Unidos. O que me move é o mesmo desde o primeiro dia: resolver problemas reais com software, seja um assistente de IA em que as pessoas podem confiar, uma infraestrutura que se configura sozinha ou uma automação que devolve a tarde livre a alguém. Nos momentos de lazer, gosto de praticar esportes e de conhecer novas músicas e restaurantes.",
       "mySkills": "Minhas habilidades",
       "education": "Formação Acadêmica",
       "certifications": "Certificações",
@@ -51,15 +51,16 @@
           "companyName": "PMC Group One",
           "titleHref": "https://www.pmcgroupone.com/",
           "paragraphs": [
-            "- Decisões de design system e infraestrutura, visando a otimização de custos e performance das aplicações, incluindo a avaliação e seleção de bibliotecas e frameworks apropriados.",
-            "- Obtive uma notável diminuição de custos na infraestrutura em nuvem, especialmente ao otimizar o uso de serviços e APIs de terceiros. Uma refatoração específica resultou em uma economia anual de mais de 99% nos custos desse serviço.",
-            "- Migração bem-sucedida do banco de dados de uma VM para um serviço especializado, visando resiliência e confiabilidade, aproveitando recursos como backups automáticos e alta disponibilidade.",
-            "- Otimização de APIs existentes por meio de estratégias de cache, aprimoramento de buscas no banco de dados e refatoração de código legado para facilitar a manutenção.",
-            "- Implementação de pipelines CI/CD, build e release na Azure DevOps para deploys automatizados, garantindo maior segurança e a capacidade de realizar rollbacks eficientes em caso de incidentes.",
-            "- Desenvolvimento de testes automatizados com Jest para garantir a qualidade do código.",
-            "- Geração de relatórios detalhados para o gerenciamento de ações de risco, utilizando Node.js e Cronjobs.",
-            "- Desenvolvimento de scripts para automação em ambientes Linux.",
-            "- Contribuição em projetos, desde o backend até o frontend, incluindo infraestrutura na Azure, MySQL, MongoDB, Node.js e Redis"
+            "- Assistente de IA (RAG): construído do zero e multi-tenant. Os usuários perguntam em linguagem natural e recebem respostas a partir de dados operacionais em tempo real (consultas traduzidas para SQL) ou de documentos enviados (busca semântica), com streaming em tempo real, voz e limitadas ao que cada usuário pode ver. Em produção para um cliente enterprise.",
+            "- Integração de LLMs: integrei o assistente a várias aplicações (aplicações web, APIs e um app iOS) com chaves por aplicação, troca segura de tokens e uma sincronização de dados em segundo plano com novas tentativas.",
+            "- Avaliação de LLMs (evals): um benchmark automatizado que testa a qualidade do LLM e do RAG, com notas dadas por um LLM juiz às cegas em precisão, relevância, completude e clareza, além de latência, taxa de erros e um veredito de release READY / NOT READY.",
+            "- Infraestrutura como código: Terraform na Azure e na AWS para 10 ambientes. Um novo ambiente de cliente passou de horas de configuração manual para cerca de 15 minutos, o que possibilitou o onboarding de um cliente enterprise em vários produtos.",
+            "- Segurança (nuvem e IA): bancos de dados privados, segmentação de rede com regras de firewall, acesso com privilégio mínimo, servidores de modelos de IA sem acesso à internet, logs de auditoria, backups e alertas, e guardrails.",
+            "- Desenvolvimento com IA: criei um processo para programar com vários agentes de IA trabalhando em paralelo, com guardrails, code review e testes automatizados, para entregar mais rápido sem perder qualidade.",
+            "- Custos: refatorações que reduziram custos de nuvem e de serviços de terceiros, uma delas em mais de 99%.",
+            "- Automação: relatórios de engenharia de campo gerados e enviados por e-mail automaticamente, em lote, para que os engenheiros não precisem mais formatá-los à mão, além de relatórios agendados de gestão de riscos e um relatório de IA com gráficos e insights.",
+            "- Refatorações e migrações: refatorei funcionalidades centrais e código legado, migrei boa parte dos dados de SQL para MongoDB e o banco de dados de uma VM para o MongoDB Atlas (backups automáticos, alta disponibilidade), e adicionei cache com Redis, feature flags, logs de auditoria e monitoramento de performance.",
+            "- CI/CD e testes: pipelines na Azure DevOps para builds, releases automatizados e rollbacks fáceis, ~1.500 testes automatizados no serviço de IA e testes com Jest em toda a plataforma."
           ],
           "order": "left-timeline"
         },

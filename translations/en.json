@@ -22,12 +22,12 @@
     "Home": {
       "hello": "Hello! I'm ",
       "softwareDeveloper": "Software Developer",
-      "yearsDeveloping": "Web Developer passionate about solving problems with code for over {YEARS_DEVELOPING} years, {YEARS_DEVELOPING_PROFESSIONALLY} of which have been professional. I work across the spectrum of development, from frontend to backend, as well as automating reports and repetitive tasks with scripts. My mission is to solve problems through software.",
+      "yearsDeveloping": "Coding for {YEARS_DEVELOPING} years, {YEARS_DEVELOPING_PROFESSIONALLY} of them professionally, now focused on applied AI. I work across the whole stack, from frontend to backend, integrating AI and LLMs into real products: RAG assistants and automated tests for LLM quality. I also architect and set up cloud infrastructure on AWS and Azure, including infrastructure as code with Terraform. Some results: an AI assistant in production for an enterprise client and integrated across multiple apps, cloud environments created in 15 minutes instead of hours, and a refactor that cut a service's cost by over 99%.",
       "flagImageAltText": "Flag of the United States"
     },
     "About": {
       "welcome": "Hello! Welcome to my website.",
-      "aboutMe": "I'm a Brazilian software developer, passionate about solving problems with code since the age of 16, born in 2003. As a good developer, I love challenges and am always seeking new knowledge, constantly learning something new and applying it to real projects. My main goal as a developer is to generate value for people, whether by cutting costs through automating repetitive tasks or creating new business opportunities by developing a complete application, from frontend to backend. In my leisure time, I enjoy exercising and discovering new music and restaurants.",
+      "aboutMe": "I'm from Bagé, Rio Grande do Sul, Brazil. I was born in 2003 and I've been coding since I was 16. I started my career as an intern at Field Control, where I was promoted to tech lead, and since 2023 I've worked remotely for a company in the United States. What drives me is the same as on day one: solving real problems with software, whether that's an AI assistant people can trust, infrastructure that sets itself up, or an automation that gives someone their afternoon back. In my leisure time, I enjoy exercising and discovering new music and restaurants.",
       "mySkills": "My skills",
       "education": "Education",
       "certifications": "Certifications",
@@ -51,15 +51,16 @@
           "companyName": "PMC Group One",
           "titleHref": "https://www.pmcgroupone.com/",
           "paragraphs": [
-            "- Design system and infrastructure decisions, aiming at optimizing costs and performance of applications, including the evaluation and selection of appropriate libraries and frameworks.",
-            "- Achieved significant cost reduction in cloud infrastructure, especially by optimizing the use of third-party services and APIs. A specific refactoring resulted in an annual cost savings of over 99% for that service.",
-            "- Successfully migrated the database from a VM to a specialized service, aiming for resilience and reliability, leveraging resources such as automatic backups and high availability.",
-            "- Optimization of existing APIs through cache strategies, database search enhancement, and refactoring of legacy code to facilitate maintenance.",
-            "- Implementation of CI/CD pipelines, build, and release in Azure DevOps for automated deployments, ensuring greater security and the ability to perform efficient rollbacks in case of incidents.",
-            "- Development of automated tests with Jest to ensure code quality.",
-            "- Generation of detailed reports for risk action management, using Node.js and Cronjobs.",
-            "- Development of scripts for automation in Linux environments.",
-            "- Contribution to projects, from backend to frontend, including infrastructure on Azure, MySQL, MongoDB, Node.js, and Redis."
+            "- AI assistant (RAG): built from scratch and multi-tenant. Users ask in plain English and get answers from live operational data (translated into SQL) or uploaded documents (semantic search), streamed in real time, with voice, and limited to what each user may see. In production for an enterprise client.",
+            "- LLM integration: integrated the assistant across multiple apps (web apps, APIs and an iOS app) with per-app keys, secure token hand-off and a background data sync with retries.",
+            "- LLM evals: an automated benchmark that tests LLM and RAG quality, scored by a blind LLM judge on accuracy, relevance, completeness and clarity, with latency, error rates and a READY / NOT READY release verdict.",
+            "- Infrastructure as code: Terraform on Azure and AWS for 10 environments. A new client environment went from hours of manual setup to about 15 minutes, which made it possible to onboard an enterprise client across multiple products.",
+            "- Security (cloud and AI): private databases, network segmentation with firewall rules, least-privilege access, AI model servers with no internet access, audit logs, backups and alerts, and guardrails.",
+            "- AI-assisted development: set up a process for coding with multiple AI agents working in parallel, with guardrails, code review and automated tests, to ship faster without lowering quality.",
+            "- Cost: refactors that cut cloud and third-party costs, one of them by over 99%.",
+            "- Automation: field engineering reports generated and emailed automatically, in batches, so engineers no longer format them by hand, plus scheduled risk-management reports and an AI report with charts and insights.",
+            "- Refactors and migrations: refactored core features and legacy code, moved a large part of the data from SQL to MongoDB and the database from a VM to MongoDB Atlas (automatic backups, high availability), and added Redis caching, feature flags, audit logs and performance monitoring.",
+            "- CI/CD and tests: Azure DevOps pipelines for automated builds, releases and easy rollbacks, ~1,500 automated tests in the AI service, and Jest tests across the platform."
           ],
           "order": "left-timeline"
         },
