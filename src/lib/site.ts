@@ -33,9 +33,22 @@ export const LANGUAGE_ALTERNATES: Record<string, string> = {
   "x-default": `${SITE_URL}/`,
 };
 
-export const CAREER_START_YEAR = 2019;
-export const PROFESSIONAL_START_YEAR = 2021;
-export const yearsSince = (year: number, now = new Date()) => now.getFullYear() - year;
+// The hero's "{YEARS_DEVELOPING} years, {YEARS_DEVELOPING_PROFESSIONALLY} of them professionally" counts full years
+// since these dates, always rounded down (owner's rule, 2027-01-01). Coding: first day of class at IFSul Bagé
+// (Informatics Technician, 2019 calendar). Professional: the Field Control internship (Jun 2021).
+export const CAREER_START = new Date(Date.UTC(2019, 1, 25));
+export const PROFESSIONAL_START = new Date(Date.UTC(2021, 5, 1));
+export const CAREER_START_YEAR = CAREER_START.getUTCFullYear();
+export const PROFESSIONAL_START_YEAR = PROFESSIONAL_START.getUTCFullYear();
+
+/** Full years between `start` and `now` (UTC), rounded down. */
+export function yearsSince(start: Date, now = new Date()) {
+  const years = now.getUTCFullYear() - start.getUTCFullYear();
+  const beforeAnniversary =
+    now.getUTCMonth() < start.getUTCMonth() ||
+    (now.getUTCMonth() === start.getUTCMonth() && now.getUTCDate() < start.getUTCDate());
+  return beforeAnniversary ? years - 1 : years;
+}
 
 export const PERSON = {
   name: "João Godinho",
@@ -126,6 +139,6 @@ export const EDUCATION = {
 /** Replaces the `{YEARS_DEVELOPING}` / `{YEARS_DEVELOPING_PROFESSIONALLY}` placeholders used in the copy. */
 export function fillYears(text: string, now = new Date()) {
   return text
-    .replaceAll("{YEARS_DEVELOPING_PROFESSIONALLY}", String(yearsSince(PROFESSIONAL_START_YEAR, now)))
-    .replaceAll("{YEARS_DEVELOPING}", String(yearsSince(CAREER_START_YEAR, now)));
+    .replaceAll("{YEARS_DEVELOPING_PROFESSIONALLY}", String(yearsSince(PROFESSIONAL_START, now)))
+    .replaceAll("{YEARS_DEVELOPING}", String(yearsSince(CAREER_START, now)));
 }

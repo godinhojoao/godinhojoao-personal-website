@@ -6,7 +6,16 @@ import sitemap from "@/app/sitemap";
 import manifest from "@/app/manifest";
 import { buildLlmsTxt } from "@/lib/llmsTxt";
 import { PERSON_ID, WEBSITE_ID, buildStructuredData, serializeJsonLd } from "@/lib/structuredData";
-import { CERTIFICATIONS, SKILLS, SOCIAL_PROFILES, fillYears, isLocale, yearsSince } from "@/lib/site";
+import {
+  CAREER_START,
+  CERTIFICATIONS,
+  PROFESSIONAL_START,
+  SKILLS,
+  SOCIAL_PROFILES,
+  fillYears,
+  isLocale,
+  yearsSince,
+} from "@/lib/site";
 
 const locales = [
   { locale: "en", messages: en, ogLocale: "en_US", altOgLocale: "pt_BR", inLanguage: "en-US" },
@@ -22,8 +31,25 @@ const LANGUAGES = {
 describe("site helpers", () => {
   it("fills both year placeholders from the current date", () => {
     const now = new Date("2026-06-15T12:00:00Z");
-    expect(yearsSince(2021, now)).toBe(5);
+    expect(yearsSince(PROFESSIONAL_START, now)).toBe(5);
     expect(fillYears("{YEARS_DEVELOPING} / {YEARS_DEVELOPING_PROFESSIONALLY}", now)).toBe("7 / 5");
+  });
+
+  // Owner's rule (2027-01-01): full years since the start dates, always rounded down. Counting calendar years
+  // made the hero jump from "7 years, 5 professionally" to "8, 6" at midnight on January 1st.
+  it.each([
+    ["2027-01-01T00:00:00Z", "7 / 5"],
+    ["2027-02-24T23:59:59Z", "7 / 5"],
+    ["2027-02-25T00:00:00Z", "8 / 5"],
+    ["2027-05-31T23:59:59Z", "8 / 5"],
+    ["2027-06-01T00:00:00Z", "8 / 6"],
+  ])("counts full years rounded down on %s", (date, expected) => {
+    expect(fillYears("{YEARS_DEVELOPING} / {YEARS_DEVELOPING_PROFESSIONALLY}", new Date(date))).toBe(expected);
+  });
+
+  it("starts counting on the first day of class at IFSul Bagé and at Field Control", () => {
+    expect(CAREER_START.toISOString().slice(0, 10)).toBe("2019-02-25");
+    expect(PROFESSIONAL_START.toISOString().slice(0, 10)).toBe("2021-06-01");
   });
 
   it("recognizes only the supported locales", () => {

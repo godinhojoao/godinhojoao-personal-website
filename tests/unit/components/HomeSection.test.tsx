@@ -8,7 +8,7 @@ import en from "../../../translations/en.json";
 import pt from "../../../translations/pt.json";
 
 describe("HomeSection", () => {
-  it("computes years of experience from the current year (since 2019 / 2021)", () => {
+  it("computes full years of experience, rounded down (since Feb 25 2019 / Jun 1 2021)", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-06-15T12:00:00Z"));
     render(<HomeSection translations={en.Main.Home} />);
